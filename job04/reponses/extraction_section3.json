@@ -1,0 +1,56 @@
+{
+  "iocs": {
+    "ipv4": [
+      {"valeur": "107.173.111.26", "contexte": "C2 d'un payload GOREVERSE (port 443), VPS ColoCrossing"},
+      {"valeur": "195.133.52.87", "contexte": "C2 d'un payload GOREVERSE (port 80), VPS JVPS.hosting"},
+      {"valeur": "45.33.101.53", "contexte": "Serveur de reverse shell Netcat, port 443/TCP"},
+      {"valeur": "156.234.193.18", "contexte": "Reverse shell Python, hébergement d'outils, IP réutilisée"},
+      {"valeur": "198.98.54.209", "contexte": "Serveur hébergeant le script a.sh téléchargé via curl"},
+      {"valeur": "134.195.90.71", "contexte": "VPS visé par tentative SSH port 23, IP réutilisée"},
+      {"valeur": "23.236.66.97", "contexte": "IP réutilisée contre plusieurs victimes (CISA, Fortinet)"},
+      {"valeur": "64.176.49.160", "contexte": "IP réutilisée contre plusieurs victimes (CISA)"}
+    ],
+    "domaines": [
+      {"valeur": "oyr2ohrm.eyes.sh", "contexte": "Domaine OAST Eyes.sh, sous-domaines contactés (CISA)"},
+      {"valeur": "t2.oyr2ohrm.eyes.sh", "contexte": "Domaine OAST Eyes.sh vu le 2024-09-09"},
+      {"valeur": "diz13fxc4xv3rouku4iso0w8gzm3azyo.oastify.com", "contexte": "OAST Burp Collaborator, 2024-09-11"},
+      {"valeur": "cm207e1b8wz2vnyjy3mrsz07kyq1eu2j.oastify.com", "contexte": "OAST Burp Collaborator, 2024-09-11"},
+      {"valeur": "pa3bmjfpxky9epvjrem9oe8njep5da1z.oastify.com", "contexte": "OAST Burp Collaborator, 2024-09-11"},
+      {"valeur": "exf0982ek9ly1ei8e39yb3vc63cu0uoj.oastify.com", "contexte": "OAST Burp Collaborator, 2024-09-11"},
+      {"valeur": "pqjb2jvpdke9upbj7e294eonze55t4ht.oastify.com", "contexte": "OAST Burp Collaborator, 2024-09-11"},
+      {"valeur": "knb6zeskafb4rk8e49z419liw920quej.oastify.com", "contexte": "OAST Burp Collaborator, 2024-09-11"},
+      {"valeur": "crn441nrg951c04tvl9063tumw7d181s3.oast.fun", "contexte": "OAST Interactsh, 2024-09-21"},
+      {"valeur": "crn441nrg951c04tvl90fkpd9qx1h9kpd.oast.fun", "contexte": "OAST Interactsh, 2024-09-21"},
+      {"valeur": "cs338e7rg955i1bu8v4gbf15njixdj79r.oast.online", "contexte": "OAST Interactsh, 2024-10-09"},
+      {"valeur": "cs338e7rg955i1bu8v4gbey9x13b55rt5.oast.online", "contexte": "OAST Interactsh, 2024-10-10"},
+      {"valeur": "cs338e7rg955i1bu8v4g4pc1st3zgnijs.oast.online", "contexte": "OAST Interactsh, 2024-10-11"}
+    ],
+    "urls": [
+      {"valeur": "http://198.98.54.209/a.sh", "contexte": "Script téléchargé avec curl vers /dev/shm/a.sh"},
+      {"valeur": "156.234.193.18:9999/c.tar.gz", "contexte": "Archive d'outils téléchargée via wget vers /tmp"}
+    ],
+    "hashes": [
+      {"valeur": "ebe6068e2161fe359a63007f9febea00399d7ef3", "algo": "sha1", "fichier": "init"},
+      {"valeur": "0fdfa56e6edfe46c1e4aa8d61d6e51eb6c9a2911", "algo": "sha1", "fichier": "linw"},
+      {"valeur": "93826ee6939d6a539f56fb8fd5f90adc088f6531", "algo": "sha1", "fichier": "OutlookEN.aspx"},
+      {"valeur": "c8282e5909e756db15159787fb4e86e6641c6e8e", "algo": "sha1", "fichier": "sysinitd.ko"},
+      {"valeur": "6b3a4feb5efe7ad96441667f7b013b1fd93dadca", "algo": "sha1", "fichier": "sysinitd"}
+    ],
+    "cve": [
+      {"valeur": "CVE-2024-9380", "contexte": "Vulnérabilité Ivanti CSA exploitée pour créer des webshells PHP"}
+    ],
+    "user_agents": [
+      {"valeur": "Mozilla/5.0 (Linux; Android 6.0; Nexus 5 Build/MRA58N) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/109.1.2.3", "contexte": "User-Agent attendu par le script suo5 OutlookEN.aspx"}
+    ]
+  },
+  "attack": [
+    {"id": "T1190", "nom": "Exploit Public-Facing Application", "explicite_dans_le_texte": false, "justification": "Exploitation de vulnérabilités critiques sur Ivanti CSA comme accès initial."},
+    {"id": "T1505.003", "nom": "Server Software Component: Web Shell", "explicite_dans_le_texte": false, "justification": "Webshells PHP, Neo-reGeorg, Behinder et OutlookEN.aspx déployés, scripts PHP modifiés."},
+    {"id": "T1014", "nom": "Rootkit", "explicite_dans_le_texte": false, "justification": "Rootkit sysinitd.ko et sysinitd déployé sur une appliance Ivanti CSA."},
+    {"id": "T1090", "nom": "Proxy", "explicite_dans_le_texte": false, "justification": "Tunnel proxy HTTP suo5 et services d'anonymisation, VPN, Tor."},
+    {"id": "T1070.006", "nom": "Indicator Removal: Timestomp", "explicite_dans_le_texte": false, "justification": "Modification des dates de fichiers des webshells avec touch -m -d."},
+    {"id": "T1059.004", "nom": "Command and Scripting Interpreter: Unix Shell", "explicite_dans_le_texte": false, "justification": "Reverse shells via Netcat et Python, commandes bash exécutées."},
+    {"id": "T1105", "nom": "Ingress Tool Transfer", "explicite_dans_le_texte": false, "justification": "Téléchargement d'outils avec curl et wget depuis des serveurs contrôlés."},
+    {"id": "T1021.004", "nom": "Remote Services: SSH", "explicite_dans_le_texte": false, "justification": "Tentative de connexion SSH vers un VPS (ssh root@134.195.90.71 -p 23)."}
+  ]
+}

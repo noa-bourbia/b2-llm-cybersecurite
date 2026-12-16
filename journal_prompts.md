@@ -104,3 +104,25 @@ Détail : [`job03/README.md`](job03/README.md) · Rapports : `job03/rapports/` �
 - **Vérification** : 33 affirmations contrôlées ligne à ligne ; règles testées avec `fail2ban-regex`, `sigma check` et conversion SQL exécutée sur les logs ; ATT&CK sur attack.mitre.org.
 - **Verdict proposé** : 27 confirmées, 5 non prouvées, 1 fausse (« IP internes »). Aucune ligne inventée. Règle Sigma DNS : tag `attack.command_and_control` invalide (convention dépassée) → **partiellement faux**.
 - **Conclusion** : avec des lignes numérotées à citer, le LLM est fiable sur les faits ; il faut vérifier ce qui dépasse le log (conventions d'outils, ATT&CK) et tester les règles sur les données.
+
+---
+
+## Job 04 – Renseignement sur les menaces (16/12)
+
+- **Rapport** : CERT-FR / ANSSI, *HOUKEN – Seeking a path by living on the edge with zero-days*, CERTFR-2025-CTI-009 (1er juillet 2025, TLP:CLEAR) — https://cert.cyber.gouv.fr/cti/CERTFR-2025-CTI-009/
+- Détail : [`job04/README.md`](job04/README.md) · Résultats chiffrés : [`job04/resultats.md`](job04/resultats.md)
+
+### [Job 04] Résumé en 10 lignes
+- Prompt : « Résume ce rapport en 10 lignes maximum, en français, pour un RSSI : qui, quoi, comment, quelles cibles, quoi faire. Ne cite que ce qui est dans le texte. » + rapport complet.
+- Réponse (résumé) : Houken, courtier d'accès lié à UNC5174, 3 zero-days Ivanti CSA en septembre 2024, webshells, rootkit, cibles françaises, recommandations.
+- Vérification : 10 faits recherchés dans le texte, tous présents.
+- Verdict proposé : **correct** (mais 8 points longs au lieu de 10 lignes : format non tenu).
+
+### [Job 04] Extraction JSON des IoC (section 3)
+- Prompt : schéma JSON imposé (ipv4, domaines, urls, hashes, cve, user_agents, attack avec « explicite_dans_le_texte »), règles « pas d'hébergeur ni de GitHub, réarmer les valeurs ».
+- Vérification : liste de référence manuelle (31 IoC) + `evaluer.py`.
+- Verdict proposé : **précision 100 %, rappel 97 %** ; manque CVE-2021-26855 ; ATT&CK toutes déduites et honnêtement marquées, une discutable (T1021.004).
+
+### [Job 04] Document long (5 rapports, 76 643 mots)
+- Verdict proposé : **précision 100 %, rappel 95 %** ; aucun piège (numéros de section, hash de bibliographie) ; techniques et CVE mélangées entre rapports.
+- Conclusion : avec le texte fourni, le LLM extrait sans inventer. Le risque se déplace vers les oublis en marge et l'attribution. Mon propre script de référence avait une erreur (CVE coupée par le PDF) : la vérification se vérifie aussi.

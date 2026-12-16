@@ -1,0 +1,91 @@
+```json
+{
+  "iocs": {
+    "ipv4": [
+      {"valeur": "107.173.111.26", "contexte": "C2 GOREVERSE, VPS ColoCrossing, Houken"},
+      {"valeur": "195.133.52.87", "contexte": "C2 GOREVERSE, VPS JVPS.hosting, Houken"},
+      {"valeur": "45.33.101.53", "contexte": "VPS reverse shell Netcat port 443"},
+      {"valeur": "156.234.193.18", "contexte": "Serveur contrôlé: outils et reverse shell Python"},
+      {"valeur": "198.98.54.209", "contexte": "Serveur hébergeant outils supplémentaires (a.sh)"},
+      {"valeur": "23.236.66.97", "contexte": "Exploitation de vulnérabilités Ivanti CSA"},
+      {"valeur": "134.195.90.71", "contexte": "VPS contacté en SSH, SCP et TELNET"},
+      {"valeur": "64.176.49.160", "contexte": "Exploitation de vulnérabilités Ivanti CSA"}
+    ],
+    "domaines": [
+      {"valeur": "oyr2ohrm.eyes.sh", "contexte": "Domaine OAST Eyes.sh, tests de connexion sortante"},
+      {"valeur": "t2.oyr2ohrm.eyes.sh", "contexte": "Sous-domaine OAST Eyes.sh"},
+      {"valeur": "diz13fxc4xv3rouku4iso0w8gzm3azyo.oastify.com", "contexte": "OAST Burp Collaborator"},
+      {"valeur": "cm207e1b8wz2vnyjy3mrsz07kyq1eu2j.oastify.com", "contexte": "OAST Burp Collaborator"},
+      {"valeur": "pa3bmjfpxky9epvjrem9oe8njep5da1z.oastify.com", "contexte": "OAST Burp Collaborator"},
+      {"valeur": "exf0982ek9ly1ei8e39yb3vc63cu0uoj.oastify.com", "contexte": "OAST Burp Collaborator"},
+      {"valeur": "pqjb2jvpdke9upbj7e294eonze55t4ht.oastify.com", "contexte": "OAST Burp Collaborator"},
+      {"valeur": "knb6zeskafb4rk8e49z419liw920quej.oastify.com", "contexte": "OAST Burp Collaborator"},
+      {"valeur": "crn441nrg951c04tvl9063tumw7d181s3.oast.fun", "contexte": "OAST Interactsh"},
+      {"valeur": "crn441nrg951c04tvl90fkpd9qx1h9kpd.oast.fun", "contexte": "OAST Interactsh"},
+      {"valeur": "cs338e7rg955i1bu8v4gbf15njixdj79r.oast.online", "contexte": "OAST Interactsh"},
+      {"valeur": "cs338e7rg955i1bu8v4gbey9x13b55rt5.oast.online", "contexte": "OAST Interactsh"},
+      {"valeur": "cs338e7rg955i1bu8v4g4pc1st3zgnijs.oast.online", "contexte": "OAST Interactsh"}
+    ],
+    "urls": [
+      {"valeur": "http://198.98.54.209/a.sh", "contexte": "Téléchargement de script d'outils supplémentaires"},
+      {"valeur": "156.234.193.18:9999/c.tar.gz", "contexte": "Archive d'outils téléchargée via wget"}
+    ],
+    "hashes": [
+      {"valeur": "ebe6068e2161fe359a63007f9febea00399d7ef3", "algo": "sha1", "fichier": "init"},
+      {"valeur": "0fdfa56e6edfe46c1e4aa8d61d6e51eb6c9a2911", "algo": "sha1", "fichier": "linw"},
+      {"valeur": "93826ee6939d6a539f56fb8fd5f90adc088f6531", "algo": "sha1", "fichier": "OutlookEN.aspx"},
+      {"valeur": "c8282e5909e756db15159787fb4e86e6641c6e8e", "algo": "sha1", "fichier": "sysinitd.ko"},
+      {"valeur": "6b3a4feb5efe7ad96441667f7b013b1fd93dadca", "algo": "sha1", "fichier": "sysinitd"}
+    ],
+    "cve": [
+      {"valeur": "CVE-2019-19781", "contexte": "Citrix exploitée par APT41"},
+      {"valeur": "CVE-2019-1653", "contexte": "Cisco exploitée par APT41"},
+      {"valeur": "CVE-2019-1652", "contexte": "Cisco exploitée par APT41"},
+      {"valeur": "CVE-2020-10189", "contexte": "ManageEngine exploitée par APT41"},
+      {"valeur": "CVE-2022-47966", "contexte": "ManageEngine ServiceDesk exploitée par Lazarus"},
+      {"valeur": "CVE-2021-26855", "contexte": "ProxyLogon Exchange, chaîne Hafnium"},
+      {"valeur": "CVE-2024-3400", "contexte": "Palo Alto exploitée, rançongiciel opérateur télécoms"},
+      {"valeur": "CVE-2023-4966", "contexte": "Citrix NetScaler exploitée, LockBit 3.0"},
+      {"valeur": "CVE-2021-21974", "contexte": "VMware ESXi OpenSLP exploitée par ESXiArgs"},
+      {"valeur": "CVE-2023-34048", "contexte": "VMware vCenter jour-0 exploitée par UNC3886"},
+      {"valeur": "CVE-2024-8190", "contexte": "Ivanti CSA jour-0, campagne Houken"},
+      {"valeur": "CVE-2024-8963", "contexte": "Ivanti CSA jour-0, campagne Houken"},
+      {"valeur": "CVE-2024-9380", "contexte": "Ivanti CSA jour-0, création webshells Houken"},
+      {"valeur": "CVE-2023-46747", "contexte": "F5 BIG-IP exploitée, compte Root6"},
+      {"valeur": "CVE-2024-1709", "contexte": "ConnectWise ScreenConnect exploitée par UNC5174"},
+      {"valeur": "CVE-2024-21887", "contexte": "Ivanti, équipements de bordure exploités"},
+      {"valeur": "CVE-2023-46805", "contexte": "Ivanti, contournement d'authentification exploité"},
+      {"valeur": "CVE-2024-21893", "contexte": "Ivanti, équipements de bordure exploités"},
+      {"valeur": "CVE-2022-42475", "contexte": "Fortinet VPN SSL exploitée"},
+      {"valeur": "CVE-2024-47575", "contexte": "Fortinet FortiManager jour-0 exploitée"},
+      {"valeur": "CVE-2024-21762", "contexte": "Fortinet exploitée, équipements de sécurité"},
+      {"valeur": "CVE-2021-44228", "contexte": "Log4Shell Apache exploitée"},
+      {"valeur": "CVE-2024-24919", "contexte": "Check Point exploitée"},
+      {"valeur": "CVE-2023-48788", "contexte": "Fortinet FortiEMS, campagne de signalement"},
+      {"valeur": "CVE-2024-22024", "contexte": "Ivanti, exploit publié deux jours après avis"},
+      {"valeur": "CVE-2023-23397", "contexte": "Outlook jour-0 exploitée par APT28"},
+      {"valeur": "CVE-2023-42793", "contexte": "JetBrains TeamCity exploitée par Nobelium"},
+      {"valeur": "CVE-2019-3568", "contexte": "WhatsApp exploitée pour déployer Pegasus"}
+    ],
+    "user_agents": [
+      {"valeur": "Mozilla/5.0 (Linux; Android 6.0; Nexus 5 Build/MRA58N) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/109.1.2.3", "contexte": "User-Agent attendu par le script suo5 OutlookEN.aspx"}
+    ]
+  },
+  "attack": [
+    {"id": "T1190", "nom": "Exploit Public-Facing Application", "explicite_dans_le_texte": false, "justification": "Exploitation de vulnérabilités sur Ivanti CSA, Palo Alto, Fortinet exposés"},
+    {"id": "T1505.003", "nom": "Server Software Component: Web Shell", "explicite_dans_le_texte": false, "justification": "Webshells PHP, Neo-reGeorg, Behinder, suo5 déployés"},
+    {"id": "T1014", "nom": "Rootkit", "explicite_dans_le_texte": false, "justification": "Module noyau sysinitd.ko agissant comme rootkit"},
+    {"id": "T1090", "nom": "Proxy", "explicite_dans_le_texte": false, "justification": "VPN commerciaux, Tor, tunnels suo5, FRP"},
+    {"id": "T1059.004", "nom": "Command and Scripting Interpreter: Unix Shell", "explicite_dans_le_texte": false, "justification": "Reverse shells Netcat et Python, commandes curl/wget"},
+    {"id": "T1070.006", "nom": "Indicator Removal: Timestomp", "explicite_dans_le_texte": false, "justification": "Modification des dates des webshells via touch -m -d"},
+    {"id": "T1003", "nom": "OS Credential Dumping", "explicite_dans_le_texte": false, "justification": "Script Python déchiffrant le mot de passe admin PostgreSQL"},
+    {"id": "T1496", "nom": "Resource Hijacking", "explicite_dans_le_texte": false, "justification": "Déploiement de cryptomineur Monero"},
+    {"id": "T1110.003", "nom": "Brute Force: Password Spraying", "explicite_dans_le_texte": false, "justification": "Password spraying par Peach Sandstorm et Nobelium"},
+    {"id": "T1486", "nom": "Data Encrypted for Impact", "explicite_dans_le_texte": false, "justification": "Chiffrement par rançongiciel (LockBit, Qilin, BlackCat)"},
+    {"id": "T1566", "nom": "Phishing", "explicite_dans_le_texte": false, "justification": "Campagnes d'hameçonnage APT42, Scattered Spider, Nobelium"},
+    {"id": "T1498", "nom": "Network Denial of Service", "explicite_dans_le_texte": false, "justification": "Attaques DDoS hacktivistes et contre OVH, RIE"},
+    {"id": "T1451", "nom": "SIM Card Swap", "explicite_dans_le_texte": false, "justification": "SIM-Swapping par Scattered Spider"},
+    {"id": "T1195", "nom": "Supply Chain Compromise", "explicite_dans_le_texte": false, "justification": "Compromissions JumpCloud, XZ Utils, prestataires informatiques"}
+  ]
+}
+```

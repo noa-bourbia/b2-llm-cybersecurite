@@ -1,0 +1,26 @@
+{
+  "_comment": "Liste de référence extraite À LA MAIN de la section 3 (« Introducing Houken », p. 5 à 11) du rapport CERTFR-2025-CTI-009. Ne sont PAS comptés comme IoC : les sites des hébergeurs (hosthatch.com, colocrossing.com, jvps.hosting), les dépôts GitHub d'outils publics, les noms de VPN et de FAI.",
+  "source": {
+    "titre": "HOUKEN – Seeking a path by living on the edge with zero-days",
+    "reference": "CERTFR-2025-CTI-009, version 1.1, 1er juillet 2025, TLP:CLEAR",
+    "url": "https://cert.cyber.gouv.fr/cti/CERTFR-2025-CTI-009/"
+  },
+  "iocs": {
+    "ipv4": ["107.173.111.26", "195.133.52.87", "45.33.101.53", "156.234.193.18", "198.98.54.209",
+             "134.195.90.71", "23.236.66.97", "64.176.49.160"],
+    "domaines": ["t2.oyr2ohrm.eyes.sh", "oyr2ohrm.eyes.sh",
+                 "diz13fxc4xv3rouku4iso0w8gzm3azyo.oastify.com", "cm207e1b8wz2vnyjy3mrsz07kyq1eu2j.oastify.com",
+                 "pa3bmjfpxky9epvjrem9oe8njep5da1z.oastify.com", "exf0982ek9ly1ei8e39yb3vc63cu0uoj.oastify.com",
+                 "pqjb2jvpdke9upbj7e294eonze55t4ht.oastify.com", "knb6zeskafb4rk8e49z419liw920quej.oastify.com",
+                 "crn441nrg951c04tvl9063tumw7d181s3.oast.fun", "crn441nrg951c04tvl90fkpd9qx1h9kpd.oast.fun",
+                 "cs338e7rg955i1bu8v4gbf15njixdj79r.oast.online", "cs338e7rg955i1bu8v4gbey9x13b55rt5.oast.online",
+                 "cs338e7rg955i1bu8v4g4pc1st3zgnijs.oast.online"],
+    "urls": ["http://198.98.54.209/a.sh", "156.234.193.18:9999/c.tar.gz"],
+    "hashes": ["ebe6068e2161fe359a63007f9febea00399d7ef3", "0fdfa56e6edfe46c1e4aa8d61d6e51eb6c9a2911",
+               "93826ee6939d6a539f56fb8fd5f90adc088f6531", "c8282e5909e756db15159787fb4e86e6641c6e8e",
+               "6b3a4feb5efe7ad96441667f7b013b1fd93dadca"],
+    "cve": ["CVE-2024-9380", "CVE-2021-26855"],
+    "user_agents": ["Mozilla/5.0 (Linux; Android 6.0; Nexus 5 Build/MRA58N) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/109.1.2.3"]
+  },
+  "attack": []
+}
