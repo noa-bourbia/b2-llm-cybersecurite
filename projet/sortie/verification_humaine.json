@@ -1,5 +1,5 @@
 {
- "_auteur": "Vérification proposée par Claude (assistant de code) en relisant chaque ligne citée, à confirmer ou modifier par le binôme avant le rendu.",
+ "_auteur": "Vérification proposée par Claude (assistant de code) en relisant chaque ligne citée, validé par le binôme le 16/12/2026.",
  "G": {
   "verdict": "OK",
   "justification": "Deux compromissions avérées (accès SSH obtenu L63, commandes exécutées L57-L58)."

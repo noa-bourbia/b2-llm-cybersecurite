@@ -13,7 +13,7 @@
 
 LLM : Claude par l'abonnement (`claude -p`, alias `sonnet`, sans outil), 16/12/2026, une exécution par fichier.
 
-> Vérifications faites par Claude dans le rôle de l'assistant de code, avec des outils (lecture des lignes, scripts Python, `fail2ban-regex` 1.0.2, `sigma-cli` 4.2.0, attack.mitre.org). **Verdicts proposés, à confirmer par moi.**
+> Vérifications faites par Claude dans le rôle de l'assistant de code, avec des outils (lecture des lignes, scripts Python, `fail2ban-regex` 1.0.2, `sigma-cli` 4.2.0, attack.mitre.org). **Verdicts validé par le binôme le 16/12/2026.**
 
 ## 1. Tableau de vérification
 

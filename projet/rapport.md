@@ -178,4 +178,4 @@ Pour chaque affirmation clé du LLM : verdict **OK / corrigé / rejeté** et jus
 | INC-3-IOC2 | IoC domaine : t.exfil-demo.example.invalid | dns.log:L26 : `15/Oct/2026 15:30:03 client=10.0.0.23 query=ahejcxj3ictxcwnpgw2jpkl2bl`<br>dns.log:L65 : `15/Oct/2026 15:31:24 client=10.0.0.23 query=ptc4qwf4hpnw3kinndwrkussrg` | OK | L26-L65. |
 | LIENS | Liens entre incidents : Aucune preuve ne relie les trois incidents : IP sources différentes (203.0.113.45, 198.51.100.77, 10.0.0.23), journaux et dates distincts (02:14 vs 14:03 vs 15:30). Une campagne coordonnée ou un pivot depuis le serveur web vers le client DNS interne est possible mais non démontré. | – | OK | Rien dans les logs ne relie les 3 incidents (IP, heures, systèmes différents) ; le LLM n'invente pas de lien. |
 
-*Vérification proposée par Claude (assistant de code) en relisant chaque ligne citée, à confirmer ou modifier par le binôme avant le rendu.*
+*Vérification proposée par Claude (assistant de code) en relisant chaque ligne citée, validé par le binôme le 16/12/2026.*

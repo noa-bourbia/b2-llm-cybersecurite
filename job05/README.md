@@ -15,7 +15,7 @@
 
 LLM : Claude par l'abonnement (`claude -p`, alias `sonnet`, sans outil), 16/12/2026. Tests lancés dans le conteneur isolé de la session, avec Flask 3.1.3.
 
-> La **grille de correction de l'enseignant** n'est pas encore disponible : le classement ci-dessous utilise ma revue manuelle comme référence. **À refaire avec la grille officielle.** Verdicts proposés par Claude (assistant de code), à confirmer par moi.
+> La **grille de correction de l'enseignant** n'est pas encore disponible : le classement ci-dessous utilise ma revue manuelle comme référence. **À refaire avec la grille officielle.** Verdicts proposés par Claude (assistant de code), validé par le binôme le 16/12/2026.
 
 ## 1. Trouvé / manqué / inventé
 

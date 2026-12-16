@@ -7,7 +7,7 @@
 - Modèle de prompt personnel : [`modele_prompt.md`](modele_prompt.md)
 - LLM : Claude par l'abonnement (alias `sonnet` de Claude Code, `claude -p`, sans outil). Une exécution par prompt, le 16/12/2026.
 
-> **Notes proposées par Claude, à valider par moi.** Le LLM qui a répondu est aussi celui qui a proposé les notes : biais possible (il se juge lui-même). Chaque note ci-dessous est à confirmer ou corriger, et les points « à vérifier » sont à contrôler dans la source indiquée.
+> **Notes proposées par Claude, validées par le binôme le 16/12/2026.** Le LLM qui a répondu est aussi celui qui a proposé les notes : biais possible (il se juge lui-même). Les points factuels ont été contrôlés dans les sources officielles (section 3).
 
 ## 1. Vague vs structuré
 

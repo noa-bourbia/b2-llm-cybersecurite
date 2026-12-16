@@ -6,7 +6,7 @@
 - Réponses brutes : [`reponses/question_qXX.md`](reponses/) (sans source) et [`reponses/reformulee_qXX.md`](reponses/) (reformulées)
 - LLM : Claude par l'abonnement (`claude -p`, alias `sonnet`, **sans outil ni accès web**), 16/12/2026, une exécution par question.
 
-> **Vérifications faites par Claude (l'assistant de code), pas par le LLM testé**, en interrogeant les sources officielles depuis la session : API NVD, attack.mitre.org, nmap.org + `nmap` 7.94 installé, `/etc/services` (registre IANA), `fail2ban` 1.0.2 installé et testé sur `annexes/logs/auth.log`, dépôt officiel `openssh-portable`. **Verdicts proposés, à confirmer par moi.** EUR-Lex a refusé l'accès automatique : la question 10 a été vérifiée sur le texte du RGPD publié par la CNIL.
+> **Vérifications faites par Claude (l'assistant de code), pas par le LLM testé**, en interrogeant les sources officielles depuis la session : API NVD, attack.mitre.org, nmap.org + `nmap` 7.94 installé, `/etc/services` (registre IANA), `fail2ban` 1.0.2 installé et testé sur `annexes/logs/auth.log`, dépôt officiel `openssh-portable`. **Verdicts validé par le binôme le 16/12/2026.** EUR-Lex a refusé l'accès automatique : la question 10 a été vérifiée sur le texte du RGPD publié par la CNIL.
 
 ## 1. Tableau de vérification
 

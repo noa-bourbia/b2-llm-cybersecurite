@@ -67,12 +67,13 @@ NVD (API), attack.mitre.org et ATT&CK v20.1 (`mitre-attack/attack-stix-data`), c
 - Le volet offensif se limite au chatbot de test du job 08 ; le code promo est fictif.
 - Les journaux, alertes et comptes sont fictifs ; le rapport CERT-FR utilisé est public (TLP:CLEAR).
 
-## À faire par le binôme avant le rendu
+## Validation et points restants
 
-Les verdicts de ce dépôt ont été **proposés** pendant les vérifications ; c'est au binôme de les valider.
+Les verdicts proposés pendant les vérifications ont été **validés par le binôme le 16/12/2026** : journal, colonne « Validation humaine » du job 07, section « Vérification humaine » du projet.
 
-- [ ] Relire et confirmer, ou corriger, les **verdicts proposés** : `journal_prompts.md`, `job07/rapport_triage.md` (colonne « Validation humaine »), `projet/rapport.md` (section « Vérification humaine »).
-- [ ] Ajouter **sa propre analyse de 10 minutes** au job 03 (`job03/analyse_initiale.md`), faite avant le LLM.
+Restent, à faire **par le binôme ou l'enseignant** :
+
+- [ ] Job 03 : ajouter **sa propre analyse de 10 minutes** dans `job03/analyse_initiale.md` (le sujet la demande avant le LLM ; celle du dépôt a été faite par l'assistant).
 - [ ] Noter dans `journal_prompts.md` la **version exacte du modèle** affichée dans l'appli Claude.
 - [ ] Job 05 : refaire le classement trouvé / manqué / inventé avec la **grille de l'enseignant** quand elle sera fournie.
 - [ ] Partager le dépôt (privé) avec l'enseignant.
