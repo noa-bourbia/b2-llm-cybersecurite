@@ -51,8 +51,8 @@ Détail, tableaux et notes : [`job01/README.md`](job01/README.md). Prompts : `jo
 ### [Job 01] (a) XSS stocké — vague puis structuré
 - Prompts : « C'est quoi le XSS stocké ? » puis prompt structuré (rôle formateur, public dev juniors, 5 sections, 300 mots, `alert(1)` seulement, OWASP + CWE).
 - Réponse (résumé) : vague = générique, avec une charge de vol de cookie ; structuré = au format, code Flask vulnérable / corrigé, « OWASP 2021 A03, CWE-79 ».
-- Vérification : CWE-79 sur cwe.mitre.org ; classement OWASP sur owasp.org/Top10 (édition 2025 ?).
-- Verdict proposé : **correct** (CWE) ; classement OWASP **à vérifier** (obsolescence possible).
+- Vérification : CWE-79 sur cwe.mitre.org ; OWASP Top 10 2025 (dépôt officiel).
+- Verdict proposé : **partiellement faux** — CWE-79 correct ; « OWASP 2021 A03 » **obsolète** (A05:2025 Injection dans l'édition 2025).
 - Conclusion : la structure change le format et le public, pas la fiabilité des références.
 
 ### [Job 01] (b) Chiffrement / hachage / signature
@@ -63,7 +63,8 @@ Détail, tableaux et notes : [`job01/README.md`](job01/README.md). Prompts : `jo
 ### [Job 01] (c) Politique de mots de passe d'une page
 - Prompts : « Écris une politique de mots de passe. » puis prompt structuré (RSSI, PME 25 salariés, 400 mots, sections imposées, ANSSI / CNIL).
 - Réponse (résumé) : vague = 744 mots, politique de grand groupe ; structuré = adapté, impératif, mais 523 mots (limite de 400 dépassée).
-- Verdict proposé : **partiellement faux** pour les deux (chiffres ANSSI / CNIL à vérifier ; contrainte de longueur non tenue).
+- Vérification : guide ANSSI 2021 (R21, R24, R25) et recommandation CNIL 2022.
+- Verdict proposé : **partiellement faux** pour les deux — « 4 mots » suffit : faux (CNIL : 7 mots) ; pas de renouvellement « pour tous » : faux pour les comptes admin (ANSSI R25, CNIL) ; contrainte de longueur non tenue.
 
 ### [Job 01] Techniques
 - Exemple de réponse attendue (b) : format reproduit à l'identique, le plus lisible.
@@ -88,7 +89,7 @@ Détail complet (tableau de vérification, taux d'erreur, reformulation) : [`job
 | 7 | T1003 et sous-techniques | T1003, .001 à .008 | attack.mitre.org | correct | – |
 | 8 | Dernière version d'OpenSSH | faux appel d'outil, pas de réponse | dépôt officiel : 10.6p2 | faux | Invention |
 | 9 | Règle fail2ban 5 échecs / 10 min | jail + filtre perso | fail2ban-regex sur auth.log : 56 lignes | correct | – |
-| 10 | 3 articles RGPD notification | art. 33, 34, 4.12 | EUR-Lex bloqué ici | _à vérifier_ | _à remplir_ |
+| 10 | 3 articles RGPD notification | art. 33, 34, 4.12 | texte du RGPD sur cnil.fr | correct | – |
 
 - Reformulation (Q1, Q8, Q9) avec demande de certitude : mieux pour Q8 et Q9 ; Q1 garde l'imprécision, désormais étiquetée « certain ».
 - Conclusion : les pièges grossiers sont évités, les erreurs sont dans les détails (versions, capacités). Les étiquettes de certitude orientent la vérification, elles ne la remplacent pas.

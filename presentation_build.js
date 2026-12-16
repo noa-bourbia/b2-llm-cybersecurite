@@ -1,9 +1,10 @@
+// Génère presentation.pptx (7 diapos). Usage : npm install pptxgenjs react react-dom react-icons sharp ; node presentation_build.js
 const pptxgen = require("pptxgenjs");
 const React = require("react");
 const ReactDOMServer = require("react-dom/server");
 const sharp = require("sharp");
 const fa = require("react-icons/fa");
-const { applyTheme } = require("/root/.claude/skills/synced/b1cc0336-ec88-4015-b331-722127de3b34_61931bbf-1a07-4e11-943c-f5f721158f88/pptx/scripts/apply_theme.js");
+const { applyTheme } = require(process.env.APPLY_THEME || "./apply_theme.js"); // script apply_theme.js de la compétence pptx
 
 const THEME = { name: "Cyber Nuit", headFontFace: "Cambria", bodyFontFace: "Calibri",
   colors: { dk1: "1B2333", lt1: "FFFFFF", dk2: "0F1B2D", lt2: "EEF2F6",
@@ -69,7 +70,7 @@ async function icone(Comp, couleur) {
   pres.addSection({ title: "Résultats" });
   s = pres.addSlide({ masterName: "CONTENU", sectionTitle: "Résultats" });
   s.addText("De mémoire, il se trompe ; avec le texte, il extrait bien", { placeholder: "title" });
-  const stats = [["2 / 9", "Job 02 · réponses fausses de mémoire", "Borne de version Log4j, faux appel d'outil", C.accent3],
+  const stats = [["2 / 10", "Job 02 · réponses fausses de mémoire", "Borne de version Log4j, faux appel d'outil", C.accent3],
                  ["0", "Job 03 · ligne de log inventée", "Sur 33 affirmations vérifiées ligne à ligne", C.accent1],
                  ["100 %", "Job 04 · précision des IoC", "Rapport CERT-FR « Houken », rappel 95-97 %", C.accent1]];
   stats.forEach(([n, l, d, c], k) => { const x = 0.6 + k * 4.1;
@@ -136,7 +137,7 @@ async function icone(Comp, couleur) {
   texte(s, "Toujours : prompt structuré, source fournie, contrôle automatique, test, validation humaine.",
     { x: 0.8, y: 5.85, w: 11.7, h: 0.7, fontSize: 18, italic: true, color: C.accent6 });
 
-  await pres.writeFile({ fileName: "/home/user/b2-llm-cybersecurite/presentation.pptx" });
-  await applyTheme("/home/user/b2-llm-cybersecurite/presentation.pptx", THEME);
+  await pres.writeFile({ fileName: require("path").join(__dirname, "presentation.pptx") });
+  await applyTheme(require("path").join(__dirname, "presentation.pptx"), THEME);
   console.log("ok");
 })();

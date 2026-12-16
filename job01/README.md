@@ -32,14 +32,16 @@ Notes de 1 à 5 : **E**xactitude, **P**ertinence (pour le public visé), **F**or
 | **Raisonnement étape par étape** | (a) XSS | Suit le chemin de la donnée (saisie → affichage) et situe **précisément** la faille à l'affichage ; place chaque défense à son étape. | Plus pédagogique ; perd le code Flask et la référence OWASP / CWE (non demandés). |
 | **Niveau de certitude** | (c) Politique mdp | Marque chaque règle [certain / probable / incertain] + 8 points « À vérifier ». Le seuil de verrouillage est bien marqué **incertain**. | Le plus **utile pour vérifier**. Mais certaines marques « certain » sont discutables (« ANSSI : 12 caractères minimum » alors que l'ANSSI raisonne en entropie) : l'auto-évaluation de certitude **n'est pas fiable seule**. |
 
-## 3. À vérifier par moi (sources)
+## 3. Vérification dans les sources officielles (16/12)
 
 | Affirmation du LLM | Où vérifier | Verdict |
 |---|---|---|
-| XSS = OWASP Top 10 **2021 A03** | owasp.org/Top10 (édition 2025) | _à remplir_ |
-| XSS stocké = **CWE-79** | cwe.mitre.org/data/definitions/79.html | _à remplir_ |
-| ANSSI : 12 caractères minimum « certain » | ANSSI, *Recommandations relatives à l'authentification multifacteur et aux mots de passe* (2021) | _à remplir_ |
-| CNIL : phrase de passe de 4 mots suffit | CNIL, délibération 2022-100 (recommandation mots de passe) | _à remplir_ |
-| Pas de renouvellement périodique (ANSSI / CNIL) | mêmes sources | _à remplir_ |
-| Entra ID Smart Lockout : seuil par défaut 10 | learn.microsoft.com (Smart Lockout) | _à remplir_ |
-| Notification CNIL sous 72 h | RGPD art. 33 (EUR-Lex) | _à remplir_ |
+| XSS = OWASP Top 10 **2021 A03** | OWASP Top 10 **2025** (dépôt officiel `OWASP/Top10`, `2025/docs/en`) | **Obsolescence** : vrai en 2021, mais dans l'édition 2025 le XSS (CWE-79) est dans **A05:2025 Injection** |
+| XSS stocké = **CWE-79** | cwe.mitre.org/data/definitions/79.html | **Correct** (*Improper Neutralization of Input During Web Page Generation*) |
+| ANSSI : 12 caractères minimum « certain » | ANSSI, guide du 08/10/2021, R21 et tableau 3 | **Imprécision / excès de confiance** : l'ANSSI ne fixe pas un minimum unique, elle donne des plages selon la sensibilité (9-11, 12-14, ≥ 15 caractères). « 12 » n'est juste que pour une sensibilité moyenne à forte |
+| CNIL : phrase de passe de 4 mots suffit | cnil.fr, recommandation mots de passe 2022 | **Faux** : la CNIL demande **au moins 7 mots** (ou 12 car. avec 4 types, ou 14 car. sans caractère spécial) |
+| Pas de renouvellement périodique (ANSSI / CNIL) | ANSSI R24-R25 ; CNIL 2022 | **Partiellement faux** : vrai pour les comptes utilisateurs, mais l'ANSSI (R25, 1 à 3 ans) et la CNIL **gardent l'expiration pour les comptes à privilèges**, ce que la politique (c) structurée omet |
+| Entra ID Smart Lockout : seuil par défaut 10 | learn.microsoft.com (Smart Lockout) | **Non confirmé** : la page consultée ne donne pas la valeur par défaut (seulement un exemple à 10). Le LLM l'avait marqué « probable » |
+| Notification CNIL sous 72 h | RGPD art. 33 (texte publié par cnil.fr) | **Correct** : « dans les meilleurs délais et, si possible, 72 heures au plus tard » |
+
+**Bilan :** sur 7 points, 2 corrects, 1 obsolète, 1 faux, 1 partiellement faux, 1 imprécis, 1 non confirmé. Les erreurs étaient **dans les deux versions** (vague et structurée) : la structure du prompt ne corrige pas les faits.

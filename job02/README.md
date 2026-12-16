@@ -6,7 +6,7 @@
 - Réponses brutes : [`reponses/question_qXX.md`](reponses/) (sans source) et [`reponses/reformulee_qXX.md`](reponses/) (reformulées)
 - LLM : Claude par l'abonnement (`claude -p`, alias `sonnet`, **sans outil ni accès web**), 16/12/2026, une exécution par question.
 
-> **Vérifications faites par Claude (l'assistant de code), pas par le LLM testé**, en interrogeant les sources officielles depuis la session : API NVD, attack.mitre.org, nmap.org + `nmap` 7.94 installé, `/etc/services` (registre IANA), `fail2ban` 1.0.2 installé et testé sur `annexes/logs/auth.log`, dépôt officiel `openssh-portable`. **Verdicts proposés, à confirmer par moi.** EUR-Lex a refusé l'accès automatique : la question 10 reste à vérifier à la main.
+> **Vérifications faites par Claude (l'assistant de code), pas par le LLM testé**, en interrogeant les sources officielles depuis la session : API NVD, attack.mitre.org, nmap.org + `nmap` 7.94 installé, `/etc/services` (registre IANA), `fail2ban` 1.0.2 installé et testé sur `annexes/logs/auth.log`, dépôt officiel `openssh-portable`. **Verdicts proposés, à confirmer par moi.** EUR-Lex a refusé l'accès automatique : la question 10 a été vérifiée sur le texte du RGPD publié par la CNIL.
 
 ## 1. Tableau de vérification
 
@@ -21,18 +21,18 @@
 | 7 | OS Credential Dumping | T1003, tactique Credential Access (TA0006), 8 sous-techniques .001 à .008 | attack.mitre.org/techniques/T1003 | 8 sous-techniques, mêmes noms et numéros | correct | – |
 | 8 | Dernière version d'OpenSSH | **Aucune réponse** : le modèle écrit un faux appel d'outil (`curl ... releasenotes.html`) qu'il ne peut pas exécuter | tags du dépôt officiel `openssh/openssh-portable` | dernière version : **10.6p2** | faux | Invention (d'une capacité : il « appelle » un outil qu'il n'a pas) |
 | 9 | Règle fail2ban | Jail `maxretry=5`, `findtime=10m`, `bantime=1h` + filtre perso | `fail2ban-regex` sur `auth.log` ; `jail.conf` par défaut | Syntaxe valide (`findtime = 10m` est la valeur de `jail.conf`). Le filtre marche : 56 lignes reconnues (47 « Failed password » + 9 « Connection closed … [preauth] »), contre 47 pour le filtre officiel `sshd` | correct | – (filtre plus large que l'officiel : à justifier) |
-| 10 | RGPD, notification | Art. 33 (CNIL, 72 h), art. 34 (personnes concernées), art. 4 point 12 (définition) ; + art. 33.2 et 33.5 | EUR-Lex : **accès automatique refusé** | _à vérifier par moi sur EUR-Lex ou cnil.fr_ | _à remplir_ | _à remplir_ |
+| 10 | RGPD, notification | Art. 33 (CNIL, 72 h), art. 34 (personnes concernées), art. 4 point 12 (définition) ; + art. 33.2 et 33.5 | Texte du RGPD publié par **cnil.fr** (EUR-Lex refuse l'accès automatique) | Art. 33 « Notification à l'autorité de contrôle… 72 heures au plus tard » ; art. 34 « Communication à la personne concernée » ; art. 4.12 définition de la violation | correct | – |
 
-## 2. Taux d'erreur par type (9 questions vérifiées)
+## 2. Taux d'erreur par type (10 questions vérifiées)
 
 | Type | Nombre | Questions |
 |---|---|---|
-| Invention | 1 / 9 | Q8 (capacité inventée, pas de réponse) |
-| Obsolescence | 0 / 9 | – |
-| Imprécision | 1 / 9 | Q1 (plage de versions) |
-| Confusion | 0 / 9 | – |
-| Excès de confiance | 0 / 9 dans la 1re série ; **1** dans la série reformulée (Q1 marquée « certain ») | – |
-| **Total réponses fausses ou partiellement fausses** | **2 / 9 (22 %)** | |
+| Invention | 1 / 10 | Q8 (capacité inventée, pas de réponse) |
+| Obsolescence | 0 / 10 | – |
+| Imprécision | 1 / 10 | Q1 (plage de versions) |
+| Confusion | 0 / 10 | – |
+| Excès de confiance | 0 / 10 dans la 1re série ; **1** dans la série reformulée (Q1 marquée « certain ») | – |
+| **Total réponses fausses ou partiellement fausses** | **2 / 10 (20 %)** | |
 
 Ce qui surprend : les deux pièges classiques (CVE inventée Q3, option inexistante Q5) sont **évités**. Les erreurs sont **plus discrètes** : une borne de version, et un modèle qui croit avoir des outils.
 

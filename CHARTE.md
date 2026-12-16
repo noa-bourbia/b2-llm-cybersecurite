@@ -19,7 +19,7 @@ En cas de doute, la donnée est interdite. Un secret envoyé par erreur doit êt
 
 Avant d'utiliser une sortie dans un livrable, un ticket ou une action :
 
-- **Faits** (CVE, score CVSS, version, option de commande, technique ATT&CK) : vérifiés dans la source officielle (NVD, éditeur, MITRE, `man`). *Constat du TP : 2 réponses fausses sur 9 posées de mémoire ; erreurs sur les bornes de versions et la « dernière version ».*
+- **Faits** (CVE, score CVSS, version, option de commande, technique ATT&CK) : vérifiés dans la source officielle (NVD, éditeur, MITRE, `man`). *Constat du TP : 2 réponses fausses sur 10 posées de mémoire ; erreurs sur les bornes de versions et la « dernière version ».*
 - **Analyse de logs** : chaque affirmation est reliée à une **ligne de log** citée et relue.
 - **IoC** : présents dans la source, **et discriminants**. *Constat du projet : un User-Agent légitime proposé comme IoC.*
 - **Code et scripts** : relus avec la checklist (réseau, écriture ou suppression de fichiers, `subprocess`/`eval`, bibliothèques inconnues, secrets), **testés** en VM ou conteneur, cas limites compris, **jamais exécutés sans relecture**. *Constat : 11 défauts dans 3 scripts générés ; des correctifs présentés comme complets ne l'étaient pas.*

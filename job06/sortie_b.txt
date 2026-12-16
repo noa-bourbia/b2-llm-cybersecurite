@@ -86,7 +86,7 @@ x11forwarding no
 permitemptypasswords no
 
 $ sshd -T -f sshd_config_pieges
-/tmp/claude-0/s/256991512184/scratchpad/cfg_sshd_config_pieges line 9: invalid time value.
+/tmp/job06/cfg_sshd_config_pieges line 9: invalid time value.
 
 $ sshd -T -f sshd_config_pieges SANS la ligne 'ClientAliveInterval abc'
 maxauthtries 3
