@@ -1,8 +1,25 @@
 # Analyse initiale, AVANT le LLM
 
-Faite en lisant les fichiers ligne à ligne (`cat -n`) et avec quelques comptages en Python, **sans demander au LLM**. Elle sert de référence pour juger ce que le LLM trouve, rate ou invente.
+> Deux parties : **mes constats** (dictés par moi, Noa, avant de lire l'analyse du LLM), puis une analyse détaillée rédigée par Claude dans le rôle de l'assistant de code (pas le LLM testé), faite ligne à ligne sans LLM, qui sert de référence.
 
-> Rédigée par Claude dans le rôle de l'assistant de code (pas le LLM testé). **À compléter par mes propres constats** : le sujet demande 10 minutes d'analyse personnelle avant le LLM.
+## Mes constats, avant le LLM (Noa, 16/12/2026)
+
+Dictés à chaud après lecture d'extraits des trois logs, sans l'analyse du LLM (mes mots, non retouchés) :
+
+1. **auth.log** : quelqu'un a forcé le mot de passe SSH.
+2. **access.log** : l'attaquant cherche à avoir le mot de passe et des infos.
+3. **dns.log** : on dirait une attaque SQL.
+
+**Comparaison avec l'analyse du LLM** *(rédigée par Claude, assistant de code, à partir de mes constats)* :
+- **1. Confirmé**, et le LLM va plus loin : les lignes 7 à 63 montrent l'attaque réussie sur le compte `deploy`, puis la création d'un compte `support` avec les droits sudo (L65-L67) et une modification de crontab (L68-L70). Ce qui se passe **après** la connexion n'était pas dans mon constat.
+- **2. Confirmé** (injection SQL sur la table `users`, L53), mais le **webshell** `cmd.php` qui exécute des commandes sur le serveur (L56-L58), la partie la plus grave, n'y était pas.
+- **3. Erreur** : ce n'est pas une injection SQL, c'est un **tunnel DNS / une exfiltration**. Le poste 10.0.0.23 envoie 40 requêtes avec des sous-domaines longs et aléatoires vers un seul domaine (L26-L65). Le LLM l'a identifié correctement.
+
+**Bilan :** le LLM a été plus complet que cette première lecture rapide (webshell vu, tunnel DNS bien identifié). Comme chaque affirmation cite sa ligne de log, on a pu vérifier qu'il avait raison sur le point 3, plutôt que de le croire sur parole.
+
+---
+
+## Analyse détaillée de référence (rédigée par Claude, assistant de code)
 
 ## auth.log (72 lignes, serveur srv-web01)
 

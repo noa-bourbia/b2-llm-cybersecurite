@@ -104,6 +104,7 @@ Détail : [`job03/README.md`](job03/README.md) · Rapports : `job03/rapports/` �
 - **Réponse (résumé)** : auth = spraying sur 12 comptes puis connexion de `deploy`, création de `support` sudo, crontab ; access = gobuster, sqlmap, webshell `cmd.php` ; dns = tunnel DNS depuis 10.0.0.23.
 - **Vérification** : 33 affirmations contrôlées ligne à ligne ; règles testées avec `fail2ban-regex`, `sigma check` et conversion SQL exécutée sur les logs ; ATT&CK sur attack.mitre.org.
 - **Verdict validé** : 27 confirmées, 5 non prouvées, 1 fausse (« IP internes »). Aucune ligne inventée. Règle Sigma DNS : tag `attack.command_and_control` invalide (convention dépassée) → **partiellement faux**.
+- **Mes constats avant le LLM** (`job03/analyse_initiale.md`) : brute force SSH (juste), vol de mots de passe par le web (juste, mais webshell raté), « attaque SQL » dans le DNS (faux : c'est un tunnel DNS, trouvé par le LLM).
 - **Conclusion** : avec des lignes numérotées à citer, le LLM est fiable sur les faits ; il faut vérifier ce qui dépasse le log (conventions d'outils, ATT&CK) et tester les règles sur les données.
 
 ---

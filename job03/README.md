@@ -4,7 +4,7 @@
 
 | Fichier | Rôle |
 |---|---|
-| [`analyse_initiale.md`](analyse_initiale.md) | Mes constats **avant** le LLM (référence) |
+| [`analyse_initiale.md`](analyse_initiale.md) | Mes constats **avant** le LLM (Noa), puis analyse détaillée de référence |
 | [`lancer_job03.py`](lancer_job03.py) | Envoie chaque log, lignes numérotées, avec un prompt système structuré (citer les lignes, ne rien inventer, certitude ATT&CK) |
 | [`reponses/`](reponses/) | Réponses brutes du LLM (auth, access, dns) |
 | [`regles_llm/`](regles_llm/) | Règles proposées par le LLM, recopiées telles quelles (+ SQL généré par sigma-cli) |

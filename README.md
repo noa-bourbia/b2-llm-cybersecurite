@@ -73,7 +73,7 @@ Les verdicts proposés pendant les vérifications ont été **validés par le bi
 
 Restent, à faire **par le binôme ou l'enseignant** :
 
-- [ ] Job 03 : ajouter **sa propre analyse de 10 minutes** dans `job03/analyse_initiale.md` (le sujet la demande avant le LLM ; celle du dépôt a été faite par l'assistant).
+- [x] Job 03 : constats personnels avant le LLM ajoutés dans `job03/analyse_initiale.md`.
 - [ ] Noter dans `journal_prompts.md` la **version exacte du modèle** affichée dans l'appli Claude.
 - [ ] Job 05 : refaire le classement trouvé / manqué / inventé avec la **grille de l'enseignant** quand elle sera fournie.
 - [ ] Partager le dépôt (privé) avec l'enseignant.
