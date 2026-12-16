@@ -4,11 +4,11 @@
 
 ## Mes constats, avant le LLM (Noa, 16/12/2026)
 
-Dictés à chaud après lecture d'extraits des trois logs, sans l'analyse du LLM (mes mots, non retouchés) :
+Dictés à chaud après lecture d'extraits des trois logs, sans l'analyse du LLM (mes mots ; le point 3 est corrigé après vérification, la version d'origine reste barrée) :
 
 1. **auth.log** : quelqu'un a forcé le mot de passe SSH.
 2. **access.log** : l'attaquant cherche à avoir le mot de passe et des infos.
-3. **dns.log** : on dirait une attaque SQL.
+3. **dns.log** : ~~on dirait une attaque SQL~~ → **corrigé après vérification : tunnel DNS / exfiltration** depuis 10.0.0.23 (L26-L65).
 
 **Comparaison avec l'analyse du LLM** *(rédigée par Claude, assistant de code, à partir de mes constats)* :
 - **1. Confirmé**, et le LLM va plus loin : les lignes 7 à 63 montrent l'attaque réussie sur le compte `deploy`, puis la création d'un compte `support` avec les droits sudo (L65-L67) et une modification de crontab (L68-L70). Ce qui se passe **après** la connexion n'était pas dans mon constat.
