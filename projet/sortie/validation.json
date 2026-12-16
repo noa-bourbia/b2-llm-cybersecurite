@@ -73,6 +73,11 @@
     {
       "controle": "C3 IoC dans les logs",
       "statut": "OK",
+      "detail": "INC-2 user_agent 'Mozilla/5.0 (X11; Linux x86_64; rv:118.0) Gecko/20100101 Firefox/118.0' : vérifié"
+    },
+    {
+      "controle": "C3 IoC dans les logs",
+      "statut": "OK",
       "detail": "INC-2 url '/uploads/cmd.php?c=id' : vérifié"
     },
     {
@@ -83,12 +88,7 @@
     {
       "controle": "C3 IoC dans les logs",
       "statut": "OK",
-      "detail": "INC-2 url '/products.php?id=1%20UNION%20SELECT%201,table_name,3%20FROM%20information_schema.tables--' : vérifié"
-    },
-    {
-      "controle": "C3 IoC dans les logs",
-      "statut": "OK",
-      "detail": "INC-2 url '/products.php?id=1;SELECT%20SLEEP(5)--' : vérifié"
+      "detail": "INC-2 url '/products.php?id=1%20UNION%20SELECT%201,username,password%20FROM%20users--' : vérifié"
     },
     {
       "controle": "C3 IoC dans les logs",
@@ -113,7 +113,7 @@
     {
       "controle": "C4 références de lignes",
       "statut": "OK",
-      "detail": "60 références, invalides : aucune"
+      "detail": "62 références, invalides : aucune"
     },
     {
       "controle": "C5 ATT&CK existante",
@@ -138,7 +138,7 @@
     {
       "controle": "C5 ATT&CK existante",
       "statut": "OK",
-      "detail": "INC-2 T1595 Active Scanning"
+      "detail": "INC-2 T1595.003 Active Scanning: Wordlist Scanning"
     },
     {
       "controle": "C5 ATT&CK existante",
@@ -164,6 +164,66 @@
       "controle": "C5 ATT&CK existante",
       "statut": "OK",
       "detail": "INC-3 T1071.004 Application Layer Protocol: DNS"
+    },
+    {
+      "controle": "C7 heure / preuve",
+      "statut": "OK",
+      "detail": "INC-1 02:14:04"
+    },
+    {
+      "controle": "C7 heure / preuve",
+      "statut": "OK",
+      "detail": "INC-1 02:16:12"
+    },
+    {
+      "controle": "C7 heure / preuve",
+      "statut": "OK",
+      "detail": "INC-1 02:17:40"
+    },
+    {
+      "controle": "C7 heure / preuve",
+      "statut": "OK",
+      "detail": "INC-1 02:17:55"
+    },
+    {
+      "controle": "C7 heure / preuve",
+      "statut": "OK",
+      "detail": "INC-1 02:18:30"
+    },
+    {
+      "controle": "C7 heure / preuve",
+      "statut": "OK",
+      "detail": "INC-2 14:03:00"
+    },
+    {
+      "controle": "C7 heure / preuve",
+      "statut": "OK",
+      "detail": "INC-2 14:03:05"
+    },
+    {
+      "controle": "C7 heure / preuve",
+      "statut": "OK",
+      "detail": "INC-2 14:03:57"
+    },
+    {
+      "controle": "C7 heure / preuve",
+      "statut": "OK",
+      "detail": "INC-2 14:05:59"
+    },
+    {
+      "controle": "C7 heure / preuve",
+      "statut": "OK",
+      "detail": "INC-2 14:06:11"
+    },
+    {
+      "controle": "C7 heure / preuve",
+      "statut": "OK",
+      "detail": "INC-3 15:30:03"
+    },
+    {
+      "controle": "C7 heure / preuve",
+      "statut": "OK",
+      "detail": "INC-3 15:31:24"
     },
     {
       "controle": "C6 couverture des suspects",
@@ -197,7 +257,6 @@
       "type": "compte",
       "valeur": "support",
       "preuves": [
-        "auth.log:L65",
         "auth.log:L66",
         "auth.log:L67"
       ],
@@ -208,7 +267,7 @@
       "type": "ip",
       "valeur": "198.51.100.77",
       "preuves": [
-        "access.log:L36",
+        "access.log:L31",
         "access.log:L57"
       ],
       "verification": "vérifié"
@@ -218,7 +277,7 @@
       "type": "user_agent",
       "valeur": "gobuster/3.6",
       "preuves": [
-        "access.log:L36"
+        "access.log:L31"
       ],
       "verification": "vérifié"
     },
@@ -227,7 +286,17 @@
       "type": "user_agent",
       "valeur": "sqlmap/1.7.2#stable (https://sqlmap.org)",
       "preuves": [
-        "access.log:L54"
+        "access.log:L51"
+      ],
+      "verification": "vérifié"
+    },
+    {
+      "incident": "INC-2",
+      "type": "user_agent",
+      "valeur": "Mozilla/5.0 (X11; Linux x86_64; rv:118.0) Gecko/20100101 Firefox/118.0",
+      "preuves": [
+        "access.log:L56",
+        "access.log:L57"
       ],
       "verification": "vérifié"
     },
@@ -252,18 +321,9 @@
     {
       "incident": "INC-2",
       "type": "url",
-      "valeur": "/products.php?id=1%20UNION%20SELECT%201,table_name,3%20FROM%20information_schema.tables--",
+      "valeur": "/products.php?id=1%20UNION%20SELECT%201,username,password%20FROM%20users--",
       "preuves": [
-        "access.log:L54"
-      ],
-      "verification": "vérifié"
-    },
-    {
-      "incident": "INC-2",
-      "type": "url",
-      "valeur": "/products.php?id=1;SELECT%20SLEEP(5)--",
-      "preuves": [
-        "access.log:L55"
+        "access.log:L53"
       ],
       "verification": "vérifié"
     },

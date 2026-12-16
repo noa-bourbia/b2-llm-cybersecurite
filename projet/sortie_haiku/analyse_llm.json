@@ -1,0 +1,360 @@
+{
+  "resume": "Trois attaques distinctes apparaissent dans les logs, avec des sources différentes et sans lien prouvé entre elles. INC-1 est un brute force SSH depuis 203.0.113.45 qui a abouti à une connexion du compte deploy, suivie de la création du compte support et de modifications de crontab. INC-2 est un scan gobuster et des injections SQL sqlmap depuis 198.51.100.77, suivis de commandes exécutées via un webshell /uploads/cmd.php. INC-3 est un trafic DNS à longues étiquettes depuis 10.0.0.23 vers t.exfil-demo.example.invalid, suspect d'exfiltration mais sans preuve de succès. La gravité globale est critique en raison de deux compromissions avérées ou très probables.",
+  "gravite_globale": "critique",
+  "incidents": [
+    {
+      "id": "INC-1",
+      "titre": "Brute force SSH suivi d'une connexion réussie sur le compte deploy, puis création du compte support et modification de crontab",
+      "gravite": "critique",
+      "source_log": "auth.log",
+      "chronologie": [
+        {
+          "heure": "Oct 15 02:14:04",
+          "evenement": "Début des échecs SSH depuis 203.0.113.45 (47 échecs au total) visant les comptes admin, deploy, root, ubuntu, postgres, user, entre autres.",
+          "preuves": [
+            "auth.log:L7 à auth.log:L63"
+          ]
+        },
+        {
+          "heure": "Oct 15 02:16:12",
+          "evenement": "Connexion réussie par mot de passe sur le compte deploy depuis 203.0.113.45, après une série d'échecs.",
+          "preuves": [
+            "auth.log:L63"
+          ]
+        },
+        {
+          "heure": "Oct 15 02:17:40",
+          "evenement": "Exécution par deploy de sudo useradd -m -s /bin/bash support ; création du compte support (UID=1004, GID=1004, shell /bin/bash).",
+          "preuves": [
+            "auth.log:L65",
+            "auth.log:L66"
+          ]
+        },
+        {
+          "heure": "Oct 15 02:17:55",
+          "evenement": "Exécution par deploy de sudo usermod -aG sudo support : ajout du compte support au groupe sudo.",
+          "preuves": [
+            "auth.log:L67"
+          ]
+        },
+        {
+          "heure": "Oct 15 02:18:30",
+          "evenement": "Début d'édition de la crontab de deploy.",
+          "preuves": [
+            "auth.log:L68"
+          ]
+        },
+        {
+          "heure": "Oct 15 02:18:41",
+          "evenement": "Remplacement de la crontab de deploy, puis fin d'édition à 02:18:41.",
+          "preuves": [
+            "auth.log:L69",
+            "auth.log:L70"
+          ]
+        }
+      ],
+      "iocs": [
+        {
+          "type": "ip",
+          "valeur": "203.0.113.45",
+          "preuves": [
+            "auth.log:L7 à auth.log:L63"
+          ]
+        },
+        {
+          "type": "compte",
+          "valeur": "deploy",
+          "preuves": [
+            "auth.log:L63",
+            "auth.log:L65"
+          ]
+        },
+        {
+          "type": "compte",
+          "valeur": "support",
+          "preuves": [
+            "auth.log:L66"
+          ]
+        }
+      ],
+      "techniques_attack": [
+        {
+          "id": "T1110",
+          "nom": "Brute Force",
+          "preuves": [
+            "auth.log:L7 à auth.log:L63 (47 échecs SSH depuis 203.0.113.45)"
+          ]
+        },
+        {
+          "id": "T1078",
+          "nom": "Valid Accounts",
+          "preuves": [
+            "auth.log:L63 (connexion réussie sur deploy, méthode password)"
+          ]
+        },
+        {
+          "id": "T1136.001",
+          "nom": "Create Account: Local Account",
+          "preuves": [
+            "auth.log:L65",
+            "auth.log:L66 (création du compte support)"
+          ]
+        },
+        {
+          "id": "T1098",
+          "nom": "Account Manipulation",
+          "preuves": [
+            "auth.log:L67 (ajout de support au groupe sudo)"
+          ]
+        },
+        {
+          "id": "T1053.003",
+          "nom": "Scheduled Task/Job: Cron",
+          "preuves": [
+            "auth.log:L68",
+            "auth.log:L69",
+            "auth.log:L70 (édition de la crontab de deploy)"
+          ]
+        }
+      ],
+      "recommandations": [
+        "Désactiver le compte deploy, révoquer ses sessions et clés, et changer son mot de passe.",
+        "Supprimer le compte support, retirer les droits sudo, puis auditer /etc/sudoers et la crontab de deploy.",
+        "Bloquer 203.0.113.45 au pare-feu et imposer l'authentification SSH par clé en désactivant PasswordAuthentication."
+      ],
+      "confiance": 0.9
+    },
+    {
+      "id": "INC-2",
+      "titre": "Scan web, injections SQL et exécution de commandes via webshell depuis 198.51.100.77",
+      "gravite": "critique",
+      "source_log": "access.log",
+      "chronologie": [
+        {
+          "heure": "15/Oct/2026:14:03:00 +0000",
+          "evenement": "Premier outil de scan détecté (gobuster/3.6) depuis 198.51.100.77.",
+          "preuves": [
+            "access.log:L31"
+          ]
+        },
+        {
+          "heure": "15/Oct/2026:14:03:05 +0000",
+          "evenement": "Requête gobuster vers /backup.sql, réponse HTTP 200 : fichier de sauvegarde accessible.",
+          "preuves": [
+            "access.log:L39"
+          ]
+        },
+        {
+          "heure": "15/Oct/2026:14:03:57 +0000",
+          "evenement": "Premier test d'injection SQL par sqlmap sur /products.php (id=1').",
+          "preuves": [
+            "access.log:L51"
+          ]
+        },
+        {
+          "heure": "15/Oct/2026:14:04:12 +0000",
+          "evenement": "Injection UNION SELECT ciblant username et password de la table users, réponse HTTP 200.",
+          "preuves": [
+            "access.log:L53"
+          ]
+        },
+        {
+          "heure": "15/Oct/2026:14:04:20 +0000",
+          "evenement": "Injection UNION SELECT sur information_schema.tables, réponse HTTP 200 : énumération du schéma.",
+          "preuves": [
+            "access.log:L54"
+          ]
+        },
+        {
+          "heure": "15/Oct/2026:14:05:59 +0000",
+          "evenement": "Requête POST vers /uploads/, réponse HTTP 200.",
+          "preuves": [
+            "access.log:L56"
+          ]
+        },
+        {
+          "heure": "15/Oct/2026:14:06:11 +0000",
+          "evenement": "Appel de /uploads/cmd.php?c=id, réponse HTTP 200 : exécution de commande via le webshell.",
+          "preuves": [
+            "access.log:L57"
+          ]
+        },
+        {
+          "heure": "15/Oct/2026:14:06:31 +0000",
+          "evenement": "Appel de /uploads/cmd.php?c=cat /etc/passwd, réponse HTTP 200 : lecture de fichier système via le webshell.",
+          "preuves": [
+            "access.log:L58"
+          ]
+        }
+      ],
+      "iocs": [
+        {
+          "type": "ip",
+          "valeur": "198.51.100.77",
+          "preuves": [
+            "access.log:L31"
+          ]
+        },
+        {
+          "type": "user_agent",
+          "valeur": "gobuster/3.6",
+          "preuves": [
+            "access.log:L31"
+          ]
+        },
+        {
+          "type": "user_agent",
+          "valeur": "sqlmap/1.7.2#stable (https://sqlmap.org)",
+          "preuves": [
+            "access.log:L51"
+          ]
+        },
+        {
+          "type": "user_agent",
+          "valeur": "Mozilla/5.0 (X11; Linux x86_64; rv:118.0) Gecko/20100101 Firefox/118.0",
+          "preuves": [
+            "access.log:L57",
+            "access.log:L58"
+          ]
+        },
+        {
+          "type": "fichier",
+          "valeur": "/uploads/cmd.php",
+          "preuves": [
+            "access.log:L57",
+            "access.log:L58"
+          ]
+        },
+        {
+          "type": "fichier",
+          "valeur": "/backup.sql",
+          "preuves": [
+            "access.log:L39"
+          ]
+        },
+        {
+          "type": "url",
+          "valeur": "/uploads/cmd.php?c=id",
+          "preuves": [
+            "access.log:L57"
+          ]
+        },
+        {
+          "type": "url",
+          "valeur": "/uploads/cmd.php?c=cat%20/etc/passwd",
+          "preuves": [
+            "access.log:L58"
+          ]
+        },
+        {
+          "type": "url",
+          "valeur": "/products.php?id=1%20UNION%20SELECT%201,username,password%20FROM%20users--",
+          "preuves": [
+            "access.log:L53"
+          ]
+        }
+      ],
+      "techniques_attack": [
+        {
+          "id": "T1595.003",
+          "nom": "Active Scanning: Wordlist Scanning",
+          "preuves": [
+            "access.log:L31 (gobuster/3.6)",
+            "access.log:L36 à access.log:L40 (/.git/config, /.env, /backup.zip, /backup.sql, /config.php.bak)"
+          ]
+        },
+        {
+          "id": "T1190",
+          "nom": "Exploit Public-Facing Application",
+          "preuves": [
+            "access.log:L51 à access.log:L55 (injections SQL sqlmap sur /products.php)"
+          ]
+        },
+        {
+          "id": "T1505.003",
+          "nom": "Server Software Component: Web Shell",
+          "preuves": [
+            "access.log:L57 (/uploads/cmd.php?c=id, HTTP 200)",
+            "access.log:L58 (/uploads/cmd.php?c=cat /etc/passwd, HTTP 200)"
+          ]
+        }
+      ],
+      "recommandations": [
+        "Isoler le serveur web, supprimer /uploads/cmd.php et analyser l'historique des processus lancés par le serveur web.",
+        "Évaluer la fuite de la table users et de /backup.sql, puis réinitialiser les identifiants exposés.",
+        "Corriger products.php avec des requêtes paramétrées, interdire l'exécution de PHP dans /uploads et bloquer 198.51.100.77."
+      ],
+      "confiance": 0.8
+    },
+    {
+      "id": "INC-3",
+      "titre": "Trafic DNS suspect à longues étiquettes depuis 10.0.0.23 (exfiltration présumée)",
+      "gravite": "elevee",
+      "source_log": "dns.log",
+      "chronologie": [
+        {
+          "heure": "15/Oct/2026 15:30:03",
+          "evenement": "Premières requêtes DNS depuis 10.0.0.23 vers t.exfil-demo.example.invalid, dont des requêtes à étiquettes longues.",
+          "preuves": [
+            "dns.log:L26"
+          ]
+        },
+        {
+          "heure": "15/Oct/2026 15:31:24",
+          "evenement": "Dernières requêtes de la séquence (48 requêtes au total : 38 de type A, 10 de type TXT ; 40 à étiquettes longues ; entropie moyenne 4,49).",
+          "preuves": [
+            "dns.log:L65"
+          ]
+        }
+      ],
+      "iocs": [
+        {
+          "type": "ip",
+          "valeur": "10.0.0.23",
+          "preuves": [
+            "dns.log:L26 à dns.log:L65"
+          ]
+        },
+        {
+          "type": "domaine",
+          "valeur": "t.exfil-demo.example.invalid",
+          "preuves": [
+            "dns.log:L26 à dns.log:L65"
+          ]
+        }
+      ],
+      "techniques_attack": [
+        {
+          "id": "T1048.003",
+          "nom": "Exfiltration Over Unencrypted/Obfuscated Non-C2 Protocol",
+          "preuves": [
+            "dns.log:L26 à dns.log:L65 (40 requêtes à étiquettes longues, entropie 4,49)"
+          ]
+        },
+        {
+          "id": "T1572",
+          "nom": "Protocol Tunneling",
+          "preuves": [
+            "dns.log:L26 à dns.log:L65 (requêtes TXT et A vers un domaine unique, étiquettes longues)"
+          ]
+        }
+      ],
+      "recommandations": [
+        "Identifier le processus à l'origine du trafic sur 10.0.0.23 et isoler l'hôte pour analyse.",
+        "Bloquer t.exfil-demo.example.invalid au résolveur DNS et alerter sur les requêtes TXT à étiquettes longues.",
+        "Vérifier auprès de l'équipe si ce test d'exfiltration est autorisé (domaine .invalid, nom exfil-demo) avant d'escalader."
+      ],
+      "confiance": 0.6
+    }
+  ],
+  "liens_entre_incidents": "Aucune preuve ne relie les trois incidents : INC-1 provient de 203.0.113.45, INC-2 de 198.51.100.77 et INC-3 part de 10.0.0.23, sans IP ni compte communs. Les horodatages ne sont pas comparables de façon fiable : auth.log n'indique ni année ni fuseau (Oct 15), access.log donne 2026 avec +0000, et dns.log n'indique pas de fuseau. Il n'est donc pas possible d'affirmer que l'exploitation web a précédé l'accès SSH ou que l'exfiltration DNS fait suite au webshell.",
+  "limites": [
+    "Les logs ne montrent pas le contenu des réponses HTTP : on ne sait pas si cmd.php a réellement renvoyé la sortie de id ou de /etc/passwd.",
+    "Les données extraites par les injections UNION (table users) ne sont pas visibles ; l'exfiltration ou non des identifiants reste inconnue.",
+    "Le contenu des commandes crontab (BEGIN/REPLACE/END EDIT) n'est pas journalisé ; la tâche planifiée et sa charge utile sont inconnues.",
+    "Les logs n'indiquent pas si les commandes sudo ou la connexion sur deploy ont été vérifiées ou suivies d'autres actions (shell interactif, mouvements latéraux).",
+    "Le contenu des requêtes DNS et leurs réponses ne sont pas journalisés : on ne peut pas confirmer les données transmises ni l'existence d'un canal de commande.",
+    "Le domaine t.exfil-demo.example.invalid utilise le TLD réservé .invalid et un nom de démonstration ; une simulation autorisée est possible et doit être vérifiée.",
+    "Les logs ne couvrent pas la période entre les événements ni les autres hôtes ; l'absence d'autres traces ne prouve pas l'absence d'activité."
+  ]
+}

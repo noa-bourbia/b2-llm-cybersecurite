@@ -5,6 +5,7 @@ toujours revenir à la ligne source.
 """
 import math
 import re
+from urllib.parse import unquote
 from collections import Counter, defaultdict
 from pathlib import Path
 
@@ -16,7 +17,7 @@ SUDO = re.compile(r"sudo:\s+(\S+) : .*COMMAND=(.+)$")
 ACCESS = re.compile(r'^(\S+) \S+ \S+ \[([^\]]+)\] "(\S+) (\S+) [^"]*" (\d{3}) (\d+) "[^"]*" "([^"]*)"$')
 DNS = re.compile(r"^(\S+ \S+) client=(\S+) query=(\S+) type=(\S+)$")
 OUTILS = ("sqlmap", "gobuster", "nikto", "nmap", "dirb", "wfuzz", "hydra", "curl", "python-requests")
-MOTIFS_WEB = {"injection_sql": r"union\s+select|information_schema|sleep\(|'\s*or\s*'|%27", "traversee": r"\.\./|%2e%2e",
+MOTIFS_WEB = {"injection_sql": r"union\s+select|information_schema|sleep\(|'", "traversee": r"\.\./|%2e%2e",
               "webshell": r"cmd\.php|[?&](c|cmd|exec)=", "fichier_sensible": r"\.env|\.git/|backup\.|\.bak|\.sql"}
 
 
@@ -78,17 +79,23 @@ def access():
         d["requetes"] += 1
         d["codes"][code] += 1
         d["user_agents"].add(ua)
+        if not d["outils"] and any(o in ua.lower() for o in OUTILS):
+            d["premier_outil"] = {"heure": date, "ua": ua, "preuve": f"access.log:L{n}"}
         d["outils"] |= {o for o in OUTILS if o in ua.lower()}
+        # v3 : on décode l'URL avant de chercher les motifs. La v2 cherchait « union select » dans
+        # « UNION%20SELECT » et ratait L51-L53, dont la plus grave (lecture de la table users).
         for nom, motif in MOTIFS_WEB.items():
-            if re.search(motif, uri, re.I):
-                d["motifs"][nom].append({"uri": uri, "code": int(code), "preuve": f"access.log:L{n}"})
+            if re.search(motif, unquote(uri), re.I):
+                # v4 : chaque preuve porte son heure (la v3 ne donnait que la 1re heure de l'IP, et le LLM datait
+                # tous les événements web de 14:03:00 ; détecté par le contrôle C7)
+                d["motifs"][nom].append({"heure": date, "uri": uri, "code": int(code), "ua": ua, "preuve": f"access.log:L{n}"})
         if meth == "POST":
-            d["post"].append({"uri": uri, "code": int(code), "preuve": f"access.log:L{n}"})
+            d["post"].append({"heure": date, "uri": uri, "code": int(code), "ua": ua, "preuve": f"access.log:L{n}"})
         d["premiere"] = d["premiere"] or date
         d["derniere"] = date
     return {ip: {"requetes": d["requetes"], "codes": dict(d["codes"]), "outils_detectes": sorted(d["outils"]),
                  "user_agents": sorted(d["user_agents"]), "motifs": dict(d["motifs"]), "post": d["post"],
-                 "premiere": d["premiere"], "derniere": d["derniere"],
+                 "premiere": d["premiere"], "derniere": d["derniere"], "premier_outil": d.get("premier_outil"),
                  "suspect": bool(d["outils"] or d["motifs"])} for ip, d in ips.items()}
 
 

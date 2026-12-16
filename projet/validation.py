@@ -68,6 +68,18 @@ def valider(analyse, indicateurs):
         for t in i.get("techniques_attack", []):
             (ok if t.get("id") in IDS_ATTACK else ko)("C5 ATT&CK existante", f"{i.get('id')} {t.get('id')} {t.get('nom')}")
 
+    # C7 – Cohérence heure / preuve (ajouté après la vérification humaine de la v2) : l'heure hh:mm:ss annoncée
+    # pour un événement doit être écrite dans au moins une des lignes citées.
+    for i in incidents:
+        for e in i.get("chronologie", []):
+            h = re.search(r"(?<!\d)\d{2}:\d{2}:\d{2}", str(e.get("heure", "")))  # (?<!\d) : pas « 26:14:03 » dans « 2026:14:03:00 »
+            if not h:
+                ko("C7 heure / preuve", f"{i.get('id')} « {e.get('heure')} » : heure imprécise (pas de hh:mm:ss)")
+            elif not any(h[0] in (ligne(p) or "") for p in e.get("preuves", [])):
+                ko("C7 heure / preuve", f"{i.get('id')} {h[0]} absente des lignes citées {e.get('preuves')}")
+            else:
+                ok("C7 heure / preuve", f"{i.get('id')} {h[0]}")
+
     # C6 – Couverture : chaque entité jugée suspecte par le pré-traitement (sans IA) apparaît dans un incident
     texte_analyse = str(analyse)
     suspects = [ip for ip, d in indicateurs["auth"]["par_ip"].items() if d["suspect"]] + \

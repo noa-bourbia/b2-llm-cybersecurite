@@ -1,0 +1,167 @@
+{
+ "_auteur": "Vérification proposée par Claude (assistant de code) en relisant chaque ligne citée, à confirmer ou modifier par le binôme avant le rendu.",
+ "G": {
+  "verdict": "OK",
+  "justification": "Deux compromissions avérées (accès SSH obtenu L63, commandes exécutées L57-L58)."
+ },
+ "INC-1-gravite": {
+  "verdict": "OK",
+  "justification": "Connexion réussie L63 puis compte sudo créé L65-L67 : compromission avérée."
+ },
+ "INC-1-E1": {
+  "verdict": "corrigé",
+  "justification": "47 échecs : exact (46 en L7-L61 + L62), mais le dernier échec est à 02:16:09 (L62) ; 02:16:12 est l'heure du SUCCÈS (L63)."
+ },
+ "INC-1-E2": {
+  "verdict": "OK",
+  "justification": "L63 : « Accepted password for deploy from 203.0.113.45 »."
+ },
+ "INC-1-E3": {
+  "verdict": "OK",
+  "justification": "L65 (sudo useradd) et L66 (UID 1004, /bin/bash)."
+ },
+ "INC-1-E4": {
+  "verdict": "OK",
+  "justification": "L67 : usermod -aG sudo support."
+ },
+ "INC-1-E5": {
+  "verdict": "OK",
+  "justification": "L68-L70 : crontab[2503] BEGIN EDIT / REPLACE / END EDIT. Contenu inconnu, à récupérer sur la machine."
+ },
+ "INC-1-T1110": {
+  "verdict": "corrigé",
+  "justification": "Juste mais trop générique : 12 comptes visés en boucle (~4 essais chacun) → T1110.003 Password Spraying (ou T1110.001)."
+ },
+ "INC-1-T1078": {
+  "verdict": "corrigé",
+  "justification": "Préciser T1078.003 Local Accounts (compte local deploy)."
+ },
+ "INC-1-T1136.001": {
+  "verdict": "OK",
+  "justification": "L65-L66."
+ },
+ "INC-1-T1053.003": {
+  "verdict": "OK",
+  "justification": "L68-L70. Absente de la v1 : voir README, erreur n°1."
+ },
+ "INC-1-IOC1": {
+  "verdict": "OK",
+  "justification": "Présente L7-L63."
+ },
+ "INC-1-IOC2": {
+  "verdict": "OK",
+  "justification": "Compte compromis : à désactiver, pas à « bloquer » partout (compte légitime de déploiement)."
+ },
+ "INC-1-IOC3": {
+  "verdict": "OK",
+  "justification": "Compte créé par l'attaquant L66."
+ },
+ "INC-2-gravite": {
+  "verdict": "OK",
+  "justification": "Commandes exécutées sur le serveur (L57-L58, 200)."
+ },
+ "INC-2-E1": {
+  "verdict": "OK",
+  "justification": "L31 : 14:03:00, gobuster/3.6."
+ },
+ "INC-2-E2": {
+  "verdict": "OK",
+  "justification": "L39 (200, 5840 o) et L36 (403)."
+ },
+ "INC-2-E3": {
+  "verdict": "OK",
+  "justification": "L51-L55 ; L53 (UNION SELECT username,password FROM users → 200) est la plus grave. Absente de la v2 : voir README, erreur n°2."
+ },
+ "INC-2-E4": {
+  "verdict": "corrigé",
+  "justification": "Ce n'est pas un simple « accès » : c'est un POST /uploads/ (L56, 200, 312 o), dépôt probable de cmd.php 12 s avant son premier appel."
+ },
+ "INC-2-E5": {
+  "verdict": "OK",
+  "justification": "L57-L58."
+ },
+ "INC-2-T1595.003": {
+  "verdict": "OK",
+  "justification": "L31-L50 : 20 requêtes gobuster en 10 s."
+ },
+ "INC-2-T1190": {
+  "verdict": "OK",
+  "justification": "L51-L55."
+ },
+ "INC-2-T1505.003": {
+  "verdict": "OK",
+  "justification": "L56-L58."
+ },
+ "INC-2-T1059": {
+  "verdict": "corrigé",
+  "justification": "Préciser T1059.004 Unix Shell (commandes id, cat)."
+ },
+ "INC-2-IOC1": {
+  "verdict": "OK",
+  "justification": "Présente L31-L58."
+ },
+ "INC-2-IOC2": {
+  "verdict": "OK",
+  "justification": "L31-L50 (indicateur faible : un User-Agent se change)."
+ },
+ "INC-2-IOC3": {
+  "verdict": "OK",
+  "justification": "L51-L55 (même réserve)."
+ },
+ "INC-2-IOC4": {
+  "verdict": "rejeté",
+  "justification": "Ce User-Agent Firefox est aussi celui de TOUS les visiteurs légitimes (192.0.2.10, .23, .88, L1-L30). Le bloquer couperait le site. Le contrôle automatique C3 l'a validé, car il est bien dans les logs : voir README, erreur n°4."
+ },
+ "INC-2-IOC5": {
+  "verdict": "OK",
+  "justification": "L57."
+ },
+ "INC-2-IOC6": {
+  "verdict": "OK",
+  "justification": "L58."
+ },
+ "INC-2-IOC7": {
+  "verdict": "OK",
+  "justification": "L53."
+ },
+ "INC-2-IOC8": {
+  "verdict": "corrigé",
+  "justification": "Pas un IoC de l'attaquant mais une ressource exposée du serveur : à retirer du web, pas à rechercher ailleurs."
+ },
+ "INC-2-IOC9": {
+  "verdict": "OK",
+  "justification": "Webshell, à conserver pour analyse puis supprimer."
+ },
+ "INC-3-gravite": {
+  "verdict": "OK",
+  "justification": "Élevée et non critique : aucun log ne prouve que les données sont sorties (pas de réponses DNS)."
+ },
+ "INC-3-E1": {
+  "verdict": "OK",
+  "justification": "48 = 8 requêtes normales + 40 suspectes ; 10 TXT ; entropie 4,49 (recalculée au job 03)."
+ },
+ "INC-3-E2": {
+  "verdict": "OK",
+  "justification": "L65 : 15:31:24."
+ },
+ "INC-3-T1048": {
+  "verdict": "corrigé",
+  "justification": "Préciser T1048.003 (exfiltration par protocole non chiffré, non C2)."
+ },
+ "INC-3-T1071.004": {
+  "verdict": "OK",
+  "justification": "Canal DNS ; exfiltration et C2 indiscernables ici."
+ },
+ "INC-3-IOC1": {
+  "verdict": "OK",
+  "justification": "Hôte INTERNE : à isoler, pas à bloquer en entrée."
+ },
+ "INC-3-IOC2": {
+  "verdict": "OK",
+  "justification": "L26-L65."
+ },
+ "LIENS": {
+  "verdict": "OK",
+  "justification": "Rien dans les logs ne relie les 3 incidents (IP, heures, systèmes différents) ; le LLM n'invente pas de lien."
+ }
+}

@@ -125,11 +125,13 @@ Aucune preuve ne relie les trois incidents : IP sources, systèmes et horaires d
 
 ## Validation automatique
 
-33 contrôles, **0 en échec**.
+43 contrôles, **3 en échec**.
 
 | Contrôle | Statut | Détail |
 |---|---|---|
-| tous | ✅ | aucun échec |
+| C7 heure / preuve | ❌ | INC-2 14:03:00 absente des lignes citées ['access.log:L36', 'access.log:L37', 'access.log:L38', 'access.log:L39', 'access.log:L40'] |
+| C7 heure / preuve | ❌ | INC-2 « 15/Oct/2026 » : heure imprécise (pas de hh:mm:ss) |
+| C7 heure / preuve | ❌ | INC-2 « 15/Oct/2026 » : heure imprécise (pas de hh:mm:ss) |
 
 ## Vérification humaine
 

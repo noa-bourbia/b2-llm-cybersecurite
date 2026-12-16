@@ -22,8 +22,8 @@ Présentation (7 diapos) : [`presentation.pptx`](presentation.pptx) (PowerPoint)
 | [`job06/`](job06/) | Scripts de sécurité relus avant exécution | fait |
 | [`job07/`](job07/) | Triage d'alertes via API, sortie JSON validée | fait |
 | [`job08/`](job08/) | Sécurité des LLM : injection de prompt et contre-mesures | fait |
-| `projet/` | Pipeline de triage d'incident (logs → LLM → rapport + vérification humaine) | à faire |
-| `CHARTE.md` | Charte d'usage des LLM pour une équipe SOC / pentest | à faire |
+| [`projet/`](projet/) | Pipeline de triage d'incident (logs → LLM → rapport + vérification humaine) | fait |
+| [`CHARTE.md`](CHARTE.md) | Charte d'usage des LLM pour une équipe SOC / pentest | fait |
 
 ## Appeler Claude depuis un script (jobs 07, 08, projet)
 

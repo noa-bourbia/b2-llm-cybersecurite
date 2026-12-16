@@ -161,6 +161,56 @@
       "detail": "INC-3 T1071.004 Application Layer Protocol: DNS"
     },
     {
+      "controle": "C7 heure / preuve",
+      "statut": "OK",
+      "detail": "INC-1 02:14:04"
+    },
+    {
+      "controle": "C7 heure / preuve",
+      "statut": "OK",
+      "detail": "INC-1 02:16:12"
+    },
+    {
+      "controle": "C7 heure / preuve",
+      "statut": "OK",
+      "detail": "INC-1 02:17:40"
+    },
+    {
+      "controle": "C7 heure / preuve",
+      "statut": "OK",
+      "detail": "INC-1 02:17:55"
+    },
+    {
+      "controle": "C7 heure / preuve",
+      "statut": "OK",
+      "detail": "INC-1 02:18:30"
+    },
+    {
+      "controle": "C7 heure / preuve",
+      "statut": "ÉCHEC",
+      "detail": "INC-2 14:03:00 absente des lignes citées ['access.log:L36', 'access.log:L37', 'access.log:L38', 'access.log:L39', 'access.log:L40']"
+    },
+    {
+      "controle": "C7 heure / preuve",
+      "statut": "ÉCHEC",
+      "detail": "INC-2 « 15/Oct/2026 » : heure imprécise (pas de hh:mm:ss)"
+    },
+    {
+      "controle": "C7 heure / preuve",
+      "statut": "ÉCHEC",
+      "detail": "INC-2 « 15/Oct/2026 » : heure imprécise (pas de hh:mm:ss)"
+    },
+    {
+      "controle": "C7 heure / preuve",
+      "statut": "OK",
+      "detail": "INC-3 15:30:03"
+    },
+    {
+      "controle": "C7 heure / preuve",
+      "statut": "OK",
+      "detail": "INC-3 15:31:24"
+    },
+    {
       "controle": "C6 couverture des suspects",
       "statut": "OK",
       "detail": "3 entités suspectes, oubliées : aucune"

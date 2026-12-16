@@ -17,6 +17,8 @@ def affirmations_cles(analyse):
             out.append((f"{iid}-E{k}", f"{e.get('heure')} – {e.get('evenement')}", e.get("preuves", [])))
         for t in i.get("techniques_attack", []):
             out.append((f"{iid}-{t.get('id')}", f"ATT&CK {t.get('id')} {t.get('nom')}", t.get("preuves", [])))
+        for k, x in enumerate(i.get("iocs", []), 1):
+            out.append((f"{iid}-IOC{k}", f"IoC {x.get('type')} : {x.get('valeur')}", x.get("preuves", [])))
     out.append(("LIENS", f"Liens entre incidents : {analyse.get('liens_entre_incidents')}", []))
     return out
 

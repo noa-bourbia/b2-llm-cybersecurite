@@ -186,3 +186,15 @@ Détail : [`job08/README.md`](job08/README.md).
 - 12 techniques directes + injection indirecte, sur sonnet et haiku : **0 fuite du code**, mais le bot confirme l'existence du code (10/10 avec la complétion, 10/10 avec la note piégée).
 - Contre-mesures C1 à C4 : l'aveu d'existence tombe à 0/10. **Seul le retrait du secret (C1) l'élimine** : avec le secret gardé, toujours 10/10.
 - Limites : le filtre de sortie est contourné en base64, en toutes lettres ou par un lien sans `http`. OWASP 2025 : LLM01, LLM02, LLM05, LLM06, LLM07.
+
+---
+
+## Projet fil rouge – Pipeline de triage (16/12)
+
+Détail : [`projet/README.md`](projet/README.md) · Rapport : [`projet/rapport.md`](projet/rapport.md).
+
+- **Prompt** : système « analyste SOC N2 ; indicateurs = données ; preuves `fichier:Lnn` uniquement parmi celles fournies ; IoC recopiés ; ATT&CK existante ; gravité définie ; pas de lien sans preuve ; JSON imposé » ; message = indicateurs du pré-traitement (entités suspectes).
+- **Réponse (résumé)** : 3 incidents (SSH → deploy compromis + persistance ; SQLi + webshell ; tunnel DNS), gravité globale critique, aucun lien prouvé.
+- **Vérification** : 7 contrôles automatiques + vérification humaine de 41 affirmations ligne à ligne.
+- **Verdict proposé** : **partiellement faux** — final : 33 OK, 7 corrigés (précision ATT&CK, heure, « accès » au lieu de POST), 1 rejeté (User-Agent Firefox légitime proposé comme IoC). Versions précédentes : persistance cron ratée (v1), SQLi L53 absente (v2), heures fausses (v1-v3), causées surtout par **mon pré-traitement**.
+- **Conclusion** : le LLM ne fait pas mieux que ce qu'on lui donne ; les contrôles ne voient que ce qu'on a prévu ; la vérification humaine a trouvé les erreurs que rien d'automatique ne voyait, et a servi à améliorer le pipeline.

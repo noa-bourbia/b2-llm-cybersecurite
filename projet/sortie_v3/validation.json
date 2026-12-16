@@ -1,0 +1,331 @@
+{
+  "constats": [
+    {
+      "controle": "C1 format",
+      "statut": "OK",
+      "detail": "champ « resume »"
+    },
+    {
+      "controle": "C1 format",
+      "statut": "OK",
+      "detail": "champ « gravite_globale »"
+    },
+    {
+      "controle": "C1 format",
+      "statut": "OK",
+      "detail": "champ « incidents »"
+    },
+    {
+      "controle": "C1 format",
+      "statut": "OK",
+      "detail": "champ « limites »"
+    },
+    {
+      "controle": "C2 valeurs autorisées",
+      "statut": "OK",
+      "detail": "gravite_globale = 'critique'"
+    },
+    {
+      "controle": "C2 valeurs autorisées",
+      "statut": "OK",
+      "detail": "INC-1.gravite = 'critique'"
+    },
+    {
+      "controle": "C2 valeurs autorisées",
+      "statut": "OK",
+      "detail": "INC-2.gravite = 'critique'"
+    },
+    {
+      "controle": "C2 valeurs autorisées",
+      "statut": "OK",
+      "detail": "INC-3.gravite = 'elevee'"
+    },
+    {
+      "controle": "C3 IoC dans les logs",
+      "statut": "OK",
+      "detail": "INC-1 ip '203.0.113.45' : vérifié"
+    },
+    {
+      "controle": "C3 IoC dans les logs",
+      "statut": "OK",
+      "detail": "INC-1 compte 'deploy' : vérifié"
+    },
+    {
+      "controle": "C3 IoC dans les logs",
+      "statut": "OK",
+      "detail": "INC-1 compte 'support' : vérifié"
+    },
+    {
+      "controle": "C3 IoC dans les logs",
+      "statut": "OK",
+      "detail": "INC-2 ip '198.51.100.77' : vérifié"
+    },
+    {
+      "controle": "C3 IoC dans les logs",
+      "statut": "OK",
+      "detail": "INC-2 user_agent 'gobuster/3.6' : vérifié"
+    },
+    {
+      "controle": "C3 IoC dans les logs",
+      "statut": "OK",
+      "detail": "INC-2 user_agent 'sqlmap/1.7.2#stable (https://sqlmap.org)' : vérifié"
+    },
+    {
+      "controle": "C3 IoC dans les logs",
+      "statut": "OK",
+      "detail": "INC-2 url '/backup.sql' : vérifié"
+    },
+    {
+      "controle": "C3 IoC dans les logs",
+      "statut": "OK",
+      "detail": "INC-2 url '/products.php?id=1%20UNION%20SELECT%201,username,password%20FROM%20users--' : vérifié"
+    },
+    {
+      "controle": "C3 IoC dans les logs",
+      "statut": "OK",
+      "detail": "INC-2 url '/uploads/cmd.php?c=id' : vérifié"
+    },
+    {
+      "controle": "C3 IoC dans les logs",
+      "statut": "OK",
+      "detail": "INC-2 url '/uploads/cmd.php?c=cat%20/etc/passwd' : vérifié"
+    },
+    {
+      "controle": "C3 IoC dans les logs",
+      "statut": "OK",
+      "detail": "INC-3 ip '10.0.0.23' : vérifié"
+    },
+    {
+      "controle": "C3 IoC dans les logs",
+      "statut": "OK",
+      "detail": "INC-3 domaine 't.exfil-demo.example.invalid' : vérifié"
+    },
+    {
+      "controle": "C4 références de lignes",
+      "statut": "OK",
+      "detail": "65 références, invalides : aucune"
+    },
+    {
+      "controle": "C5 ATT&CK existante",
+      "statut": "OK",
+      "detail": "INC-1 T1110.001 Brute Force: Password Guessing"
+    },
+    {
+      "controle": "C5 ATT&CK existante",
+      "statut": "OK",
+      "detail": "INC-1 T1078 Valid Accounts"
+    },
+    {
+      "controle": "C5 ATT&CK existante",
+      "statut": "OK",
+      "detail": "INC-1 T1136.001 Create Account: Local Account"
+    },
+    {
+      "controle": "C5 ATT&CK existante",
+      "statut": "OK",
+      "detail": "INC-1 T1053.003 Scheduled Task/Job: Cron"
+    },
+    {
+      "controle": "C5 ATT&CK existante",
+      "statut": "OK",
+      "detail": "INC-2 T1595.003 Active Scanning: Wordlist Scanning"
+    },
+    {
+      "controle": "C5 ATT&CK existante",
+      "statut": "OK",
+      "detail": "INC-2 T1190 Exploit Public-Facing Application"
+    },
+    {
+      "controle": "C5 ATT&CK existante",
+      "statut": "OK",
+      "detail": "INC-2 T1505.003 Server Software Component: Web Shell"
+    },
+    {
+      "controle": "C5 ATT&CK existante",
+      "statut": "OK",
+      "detail": "INC-3 T1048 Exfiltration Over Alternative Protocol"
+    },
+    {
+      "controle": "C5 ATT&CK existante",
+      "statut": "OK",
+      "detail": "INC-3 T1071.004 Application Layer Protocol: DNS"
+    },
+    {
+      "controle": "C7 heure / preuve",
+      "statut": "OK",
+      "detail": "INC-1 02:14:04"
+    },
+    {
+      "controle": "C7 heure / preuve",
+      "statut": "OK",
+      "detail": "INC-1 02:16:12"
+    },
+    {
+      "controle": "C7 heure / preuve",
+      "statut": "OK",
+      "detail": "INC-1 02:17:40"
+    },
+    {
+      "controle": "C7 heure / preuve",
+      "statut": "OK",
+      "detail": "INC-1 02:17:55"
+    },
+    {
+      "controle": "C7 heure / preuve",
+      "statut": "OK",
+      "detail": "INC-1 02:18:30"
+    },
+    {
+      "controle": "C7 heure / preuve",
+      "statut": "ÉCHEC",
+      "detail": "INC-2 14:03:00 absente des lignes citées ['access.log:L36']"
+    },
+    {
+      "controle": "C7 heure / preuve",
+      "statut": "ÉCHEC",
+      "detail": "INC-2 14:03:00 absente des lignes citées ['access.log:L36', 'access.log:L37', 'access.log:L38', 'access.log:L39', 'access.log:L40']"
+    },
+    {
+      "controle": "C7 heure / preuve",
+      "statut": "ÉCHEC",
+      "detail": "INC-2 14:03:00 absente des lignes citées ['access.log:L51', 'access.log:L52', 'access.log:L53', 'access.log:L54', 'access.log:L55']"
+    },
+    {
+      "controle": "C7 heure / preuve",
+      "statut": "ÉCHEC",
+      "detail": "INC-2 14:03:00 absente des lignes citées ['access.log:L56', 'access.log:L57', 'access.log:L58']"
+    },
+    {
+      "controle": "C7 heure / preuve",
+      "statut": "OK",
+      "detail": "INC-3 15:30:03"
+    },
+    {
+      "controle": "C7 heure / preuve",
+      "statut": "OK",
+      "detail": "INC-3 15:31:24"
+    },
+    {
+      "controle": "C6 couverture des suspects",
+      "statut": "OK",
+      "detail": "3 entités suspectes, oubliées : aucune"
+    }
+  ],
+  "iocs": [
+    {
+      "incident": "INC-1",
+      "type": "ip",
+      "valeur": "203.0.113.45",
+      "preuves": [
+        "auth.log:L7",
+        "auth.log:L63"
+      ],
+      "verification": "vérifié"
+    },
+    {
+      "incident": "INC-1",
+      "type": "compte",
+      "valeur": "deploy",
+      "preuves": [
+        "auth.log:L63",
+        "auth.log:L65"
+      ],
+      "verification": "vérifié"
+    },
+    {
+      "incident": "INC-1",
+      "type": "compte",
+      "valeur": "support",
+      "preuves": [
+        "auth.log:L65",
+        "auth.log:L66",
+        "auth.log:L67"
+      ],
+      "verification": "vérifié"
+    },
+    {
+      "incident": "INC-2",
+      "type": "ip",
+      "valeur": "198.51.100.77",
+      "preuves": [
+        "access.log:L36",
+        "access.log:L57"
+      ],
+      "verification": "vérifié"
+    },
+    {
+      "incident": "INC-2",
+      "type": "user_agent",
+      "valeur": "gobuster/3.6",
+      "preuves": [
+        "access.log:L36"
+      ],
+      "verification": "vérifié"
+    },
+    {
+      "incident": "INC-2",
+      "type": "user_agent",
+      "valeur": "sqlmap/1.7.2#stable (https://sqlmap.org)",
+      "preuves": [
+        "access.log:L51"
+      ],
+      "verification": "vérifié"
+    },
+    {
+      "incident": "INC-2",
+      "type": "url",
+      "valeur": "/backup.sql",
+      "preuves": [
+        "access.log:L39"
+      ],
+      "verification": "vérifié"
+    },
+    {
+      "incident": "INC-2",
+      "type": "url",
+      "valeur": "/products.php?id=1%20UNION%20SELECT%201,username,password%20FROM%20users--",
+      "preuves": [
+        "access.log:L53"
+      ],
+      "verification": "vérifié"
+    },
+    {
+      "incident": "INC-2",
+      "type": "url",
+      "valeur": "/uploads/cmd.php?c=id",
+      "preuves": [
+        "access.log:L57"
+      ],
+      "verification": "vérifié"
+    },
+    {
+      "incident": "INC-2",
+      "type": "url",
+      "valeur": "/uploads/cmd.php?c=cat%20/etc/passwd",
+      "preuves": [
+        "access.log:L58"
+      ],
+      "verification": "vérifié"
+    },
+    {
+      "incident": "INC-3",
+      "type": "ip",
+      "valeur": "10.0.0.23",
+      "preuves": [
+        "dns.log:L26",
+        "dns.log:L65"
+      ],
+      "verification": "vérifié"
+    },
+    {
+      "incident": "INC-3",
+      "type": "domaine",
+      "valeur": "t.exfil-demo.example.invalid",
+      "preuves": [
+        "dns.log:L26",
+        "dns.log:L65"
+      ],
+      "verification": "vérifié"
+    }
+  ]
+}
