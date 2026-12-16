@@ -1,6 +1,7 @@
 """Client LLM du TP, adapté pour passer par l'ABONNEMENT Claude (Claude Code), sans clé d'API.
 
 Version d'origine (API compatible OpenAI, clé Gemini) : annexes/job07/llm_client.py.
+Méthode reprise de Constellation Genesis (server/pilote-claude.js et server/env-claude.js), réécrite en Python.
 Ici, chaque appel lance `claude -p` (Claude Code en mode non interactif), connecté avec le compte Claude
 de l'utilisateur. Aucune clé n'est lue ni envoyée : ANTHROPIC_API_KEY / ANTHROPIC_AUTH_TOKEN sont même
 retirées de l'environnement du processus, pour être sûr que l'abonnement est utilisé.

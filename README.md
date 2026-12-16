@@ -57,6 +57,18 @@ Le sujet prévoyait une clé d'API Gemini. Ici, `llm_client.py` (copie adaptée 
 
 L'appel est durci comme le demande la checklist du job 06 : pas de shell, aucun outil, aucun serveur MCP, pas de session gardée, dossier temporaire vide, clés d'API retirées de l'environnement.
 
+## Ce qui vient de Constellation Genesis
+
+[Constellation Genesis](https://github.com/noa-bourbia/constellation-genesis) (CG, dépôt privé) est mon projet personnel : un poste de commandement local qui pilote des agents Claude Code, avec une règle centrale, « un humain décide ». Ce TP s'en sert **comme exemple**, pas comme code. Rien n'est copié : CG est en Node.js, le TP en Python.
+
+| Repris de CG | Où dans CG | Où dans le TP |
+|---|---|---|
+| **Appeler Claude par l'abonnement, sans clé d'API** : un `claude -p` neuf à chaque demande | `server/pilote-claude.js` | `job07/llm_client.py` (copié dans `job08/`) |
+| **Durcissement de l'appel** : `--system-prompt` qui remplace celui de Claude Code, `--tools ""` (aucun outil), `--strict-mcp-config` (aucun serveur MCP), `--no-session-persistence`, dossier de travail temporaire vide, nom de modèle validé (jamais une option glissée dans la config) | `server/pilote-claude.js` | `job07/llm_client.py`, `_ask_claude()` et `_modele()` |
+| **Clés d'API retirées de l'environnement** (`ANTHROPIC_API_KEY`, `ANTHROPIC_AUTH_TOKEN`), pour être sûr que l'appel passe par l'abonnement | `server/env-claude.js` | `job07/llm_client.py`, `CLES_RETIREES` |
+| **Principe « le LLM propose, l'humain valide »** : CG ne lance rien de risqué sans une carte oui / non ; le TP n'utilise aucune sortie sans vérification, avec une colonne ou une section de validation humaine | garde et cartes « oui / non » de CG | colonne « Validation humaine » (job 07), section « Vérification humaine » (projet), `CHARTE.md` |
+| **Distinguer ce qui est contrôlé de ce qui est seulement déclaré** | « contrôlé / déclaré / périmé » dans le mode d'emploi de CG | contrôles automatiques C1-C7 du projet, et « verdict proposé » puis « validé » dans le journal |
+
 ## Sources consultées pour les vérifications
 
 NVD (API), attack.mitre.org et ATT&CK v20.1 (`mitre-attack/attack-stix-data`), cwe.mitre.org, OWASP Top 10 2025 (dépôt `OWASP/Top10`), OWASP Top 10 for LLM 2025 (genai.owasp.org), nmap.org et `nmap` 7.94, `sshd -T` (OpenSSH 9.6p1), `fail2ban-regex` 1.0.2, `sigma-cli` 4.2.0, CERT-FR (cert.cyber.gouv.fr), guide ANSSI mots de passe (2021), recommandation CNIL mots de passe (2022) et texte du RGPD (cnil.fr), documentation Microsoft Entra.
