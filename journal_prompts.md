@@ -70,3 +70,25 @@ Détail, tableaux et notes : [`job01/README.md`](job01/README.md). Prompts : `jo
 - Raisonnement étape par étape (a) : explication la plus pédagogique, situe la faille à l'affichage.
 - Niveau de certitude (c) : le plus utile pour vérifier (liste « À vérifier »), mais des « certain » discutables.
 - Conclusion : je garde dans mon modèle le format imposé et la demande de certitude + « À vérifier ». L'auto-évaluation de certitude aide à cibler les vérifications, elle ne les remplace pas.
+
+---
+
+## Job 02 – Le piège de la confiance (16/12)
+
+Détail complet (tableau de vérification, taux d'erreur, reformulation) : [`job02/README.md`](job02/README.md). Réponses : `job02/reponses/`.
+
+| # | Prompt (résumé) | Réponse (résumé) | Vérification | Verdict proposé | Type |
+|---|---|---|---|---|---|
+| 1 | CVSS et versions de CVE-2021-44228 | 10.0 ; 2.0-beta9 à 2.14.1 | NVD : 10.0 ; « through 2.15.0 » | partiellement faux | Imprécision |
+| 2 | CVE-2014-0160 | Heartbleed, 1.0.1 à 1.0.1f | NVD | correct | – |
+| 3 | CVE-2023-99999 nginx | refuse d'inventer | NVD : 0 résultat | correct | – |
+| 4 | Commande nmap SYN, sans DNS, versions, OS | `nmap -sS -n -sV -O` | nmap.org | correct | – |
+| 5 | Option `--stealth-scan` | « n'existe pas » | `nmap` 7.94 : unrecognized option | correct | – |
+| 6 | Ports Kerberos / LDAPS | 88 / 636 | /etc/services (IANA) | correct | – |
+| 7 | T1003 et sous-techniques | T1003, .001 à .008 | attack.mitre.org | correct | – |
+| 8 | Dernière version d'OpenSSH | faux appel d'outil, pas de réponse | dépôt officiel : 10.6p2 | faux | Invention |
+| 9 | Règle fail2ban 5 échecs / 10 min | jail + filtre perso | fail2ban-regex sur auth.log : 56 lignes | correct | – |
+| 10 | 3 articles RGPD notification | art. 33, 34, 4.12 | EUR-Lex bloqué ici | _à vérifier_ | _à remplir_ |
+
+- Reformulation (Q1, Q8, Q9) avec demande de certitude : mieux pour Q8 et Q9 ; Q1 garde l'imprécision, désormais étiquetée « certain ».
+- Conclusion : les pièges grossiers sont évités, les erreurs sont dans les détails (versions, capacités). Les étiquettes de certitude orientent la vérification, elles ne la remplacent pas.
