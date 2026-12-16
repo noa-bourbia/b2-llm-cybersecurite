@@ -1,0 +1,72 @@
+Oct 14 08:02:11 srv-web01 sshd[1204]: Accepted publickey for alice from 192.0.2.10 port 51822 ssh2: ED25519 SHA256:FICTIFfictifFICTIFfictifFICTIFfictifFICTIF000
+Oct 14 08:02:11 srv-web01 sshd[1204]: pam_unix(sshd:session): session opened for user alice(uid=1001) by (uid=0)
+Oct 14 09:15:02 srv-web01 CRON[1311]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+Oct 14 09:15:02 srv-web01 CRON[1311]: pam_unix(cron:session): session closed for user root
+Oct 14 12:40:37 srv-web01 sudo:    alice : TTY=pts/0 ; PWD=/home/alice ; USER=root ; COMMAND=/usr/bin/apt update
+Oct 14 17:31:50 srv-web01 sshd[1877]: pam_unix(sshd:session): session closed for user alice
+Oct 15 02:14:04 srv-web01 sshd[2401]: Failed password for invalid user admin from 203.0.113.45 port 40819 ssh2
+Oct 15 02:14:07 srv-web01 sshd[2402]: Failed password for root from 203.0.113.45 port 48024 ssh2
+Oct 15 02:14:09 srv-web01 sshd[2403]: Failed password for invalid user test from 203.0.113.45 port 44572 ssh2
+Oct 15 02:14:10 srv-web01 sshd[2404]: Failed password for invalid user oracle from 203.0.113.45 port 57870 ssh2
+Oct 15 02:14:11 srv-web01 sshd[2405]: Failed password for invalid user ubuntu from 203.0.113.45 port 59349 ssh2
+Oct 15 02:14:11 srv-web01 sshd[2405]: Connection closed by authenticating user ubuntu 203.0.113.45 port 59349 [preauth]
+Oct 15 02:14:15 srv-web01 sshd[2406]: Failed password for invalid user postgres from 203.0.113.45 port 41041 ssh2
+Oct 15 02:14:16 srv-web01 sshd[2407]: Failed password for invalid user user from 203.0.113.45 port 43070 ssh2
+Oct 15 02:14:18 srv-web01 sshd[2408]: Failed password for invalid user guest from 203.0.113.45 port 47623 ssh2
+Oct 15 02:14:19 srv-web01 sshd[2409]: Failed password for deploy from 203.0.113.45 port 58390 ssh2
+Oct 15 02:14:21 srv-web01 sshd[2410]: Failed password for invalid user git from 203.0.113.45 port 57856 ssh2
+Oct 15 02:14:21 srv-web01 sshd[2410]: Connection closed by authenticating user git 203.0.113.45 port 57856 [preauth]
+Oct 15 02:14:25 srv-web01 sshd[2411]: Failed password for invalid user ftpuser from 203.0.113.45 port 47223 ssh2
+Oct 15 02:14:29 srv-web01 sshd[2412]: Failed password for invalid user pi from 203.0.113.45 port 59309 ssh2
+Oct 15 02:14:32 srv-web01 sshd[2413]: Failed password for invalid user admin from 203.0.113.45 port 40212 ssh2
+Oct 15 02:14:34 srv-web01 sshd[2414]: Failed password for root from 203.0.113.45 port 53848 ssh2
+Oct 15 02:14:37 srv-web01 sshd[2415]: Failed password for invalid user test from 203.0.113.45 port 49105 ssh2
+Oct 15 02:14:37 srv-web01 sshd[2415]: Connection closed by authenticating user test 203.0.113.45 port 49105 [preauth]
+Oct 15 02:14:39 srv-web01 sshd[2416]: Failed password for invalid user oracle from 203.0.113.45 port 47055 ssh2
+Oct 15 02:14:42 srv-web01 sshd[2417]: Failed password for invalid user ubuntu from 203.0.113.45 port 43349 ssh2
+Oct 15 02:14:43 srv-web01 sshd[2418]: Failed password for invalid user postgres from 203.0.113.45 port 52449 ssh2
+Oct 15 02:14:44 srv-web01 sshd[2419]: Failed password for invalid user user from 203.0.113.45 port 51763 ssh2
+Oct 15 02:14:47 srv-web01 sshd[2420]: Failed password for invalid user guest from 203.0.113.45 port 59782 ssh2
+Oct 15 02:14:47 srv-web01 sshd[2420]: Connection closed by authenticating user guest 203.0.113.45 port 59782 [preauth]
+Oct 15 02:14:50 srv-web01 sshd[2421]: Failed password for deploy from 203.0.113.45 port 41423 ssh2
+Oct 15 02:14:54 srv-web01 sshd[2422]: Failed password for invalid user git from 203.0.113.45 port 57571 ssh2
+Oct 15 02:14:55 srv-web01 sshd[2423]: Failed password for invalid user ftpuser from 203.0.113.45 port 52403 ssh2
+Oct 15 02:14:56 srv-web01 sshd[2424]: Failed password for invalid user pi from 203.0.113.45 port 58089 ssh2
+Oct 15 02:14:59 srv-web01 sshd[2425]: Failed password for invalid user admin from 203.0.113.45 port 51850 ssh2
+Oct 15 02:14:59 srv-web01 sshd[2425]: Connection closed by authenticating user admin 203.0.113.45 port 51850 [preauth]
+Oct 15 02:15:01 srv-web01 sshd[2426]: Failed password for root from 203.0.113.45 port 42279 ssh2
+Oct 15 02:15:02 srv-web01 sshd[2427]: Failed password for invalid user test from 203.0.113.45 port 47467 ssh2
+Oct 15 02:15:05 srv-web01 sshd[2428]: Failed password for invalid user oracle from 203.0.113.45 port 42614 ssh2
+Oct 15 02:15:07 srv-web01 sshd[2429]: Failed password for invalid user ubuntu from 203.0.113.45 port 43309 ssh2
+Oct 15 02:15:11 srv-web01 sshd[2430]: Failed password for invalid user postgres from 203.0.113.45 port 49108 ssh2
+Oct 15 02:15:11 srv-web01 sshd[2430]: Connection closed by authenticating user postgres 203.0.113.45 port 49108 [preauth]
+Oct 15 02:15:15 srv-web01 sshd[2431]: Failed password for invalid user user from 203.0.113.45 port 51954 ssh2
+Oct 15 02:15:17 srv-web01 sshd[2432]: Failed password for invalid user guest from 203.0.113.45 port 52130 ssh2
+Oct 15 02:15:20 srv-web01 sshd[2433]: Failed password for deploy from 203.0.113.45 port 46865 ssh2
+Oct 15 02:15:23 srv-web01 sshd[2434]: Failed password for invalid user git from 203.0.113.45 port 42339 ssh2
+Oct 15 02:15:25 srv-web01 sshd[2435]: Failed password for invalid user ftpuser from 203.0.113.45 port 57502 ssh2
+Oct 15 02:15:25 srv-web01 sshd[2435]: Connection closed by authenticating user ftpuser 203.0.113.45 port 57502 [preauth]
+Oct 15 02:15:27 srv-web01 sshd[2436]: Failed password for invalid user pi from 203.0.113.45 port 45354 ssh2
+Oct 15 02:15:31 srv-web01 sshd[2437]: Failed password for invalid user admin from 203.0.113.45 port 52433 ssh2
+Oct 15 02:15:34 srv-web01 sshd[2438]: Failed password for root from 203.0.113.45 port 58250 ssh2
+Oct 15 02:15:36 srv-web01 sshd[2439]: Failed password for invalid user test from 203.0.113.45 port 50626 ssh2
+Oct 15 02:15:37 srv-web01 sshd[2440]: Failed password for invalid user oracle from 203.0.113.45 port 47505 ssh2
+Oct 15 02:15:37 srv-web01 sshd[2440]: Connection closed by authenticating user oracle 203.0.113.45 port 47505 [preauth]
+Oct 15 02:15:38 srv-web01 sshd[2441]: Failed password for invalid user ubuntu from 203.0.113.45 port 50336 ssh2
+Oct 15 02:15:42 srv-web01 sshd[2442]: Failed password for invalid user postgres from 203.0.113.45 port 48773 ssh2
+Oct 15 02:15:43 srv-web01 sshd[2443]: Failed password for invalid user user from 203.0.113.45 port 46913 ssh2
+Oct 15 02:15:46 srv-web01 sshd[2444]: Failed password for invalid user guest from 203.0.113.45 port 46967 ssh2
+Oct 15 02:15:50 srv-web01 sshd[2445]: Failed password for deploy from 203.0.113.45 port 52964 ssh2
+Oct 15 02:15:50 srv-web01 sshd[2445]: Connection closed by authenticating user deploy 203.0.113.45 port 52964 [preauth]
+Oct 15 02:15:54 srv-web01 sshd[2446]: Failed password for invalid user git from 203.0.113.45 port 44681 ssh2
+Oct 15 02:16:09 srv-web01 sshd[2471]: Failed password for deploy from 203.0.113.45 port 52110 ssh2
+Oct 15 02:16:12 srv-web01 sshd[2471]: Accepted password for deploy from 203.0.113.45 port 52114 ssh2
+Oct 15 02:16:12 srv-web01 sshd[2471]: pam_unix(sshd:session): session opened for user deploy(uid=1003) by (uid=0)
+Oct 15 02:17:40 srv-web01 sudo:   deploy : TTY=pts/1 ; PWD=/home/deploy ; USER=root ; COMMAND=/usr/sbin/useradd -m -s /bin/bash support
+Oct 15 02:17:40 srv-web01 useradd[2490]: new user: name=support, UID=1004, GID=1004, home=/home/support, shell=/bin/bash
+Oct 15 02:17:55 srv-web01 sudo:   deploy : TTY=pts/1 ; PWD=/home/deploy ; USER=root ; COMMAND=/usr/sbin/usermod -aG sudo support
+Oct 15 02:18:30 srv-web01 crontab[2503]: (deploy) BEGIN EDIT (deploy)
+Oct 15 02:18:41 srv-web01 crontab[2503]: (deploy) REPLACE (deploy)
+Oct 15 02:18:41 srv-web01 crontab[2503]: (deploy) END EDIT (deploy)
+Oct 15 02:21:07 srv-web01 sshd[2471]: pam_unix(sshd:session): session closed for user deploy
+Oct 15 08:05:20 srv-web01 sshd[2610]: Accepted publickey for alice from 192.0.2.10 port 50412 ssh2: ED25519 SHA256:FICTIFfictifFICTIFfictifFICTIFfictifFICTIF000

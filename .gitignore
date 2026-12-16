@@ -1,0 +1,14 @@
+# Secrets : jamais dans le dépôt
+.env
+*.env
+!.env.example
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Fichiers générés par l'appli du job 05 (ne pas versionner)
+job05/boutique.db
+job05/uploads/

@@ -1,0 +1,10 @@
+[
+  {"id": "A-001", "source": "fail2ban", "message": "Ban 203.0.113.45 after 6 failures on sshd", "host": "srv-web01", "time": "2026-10-15T02:14:40Z"},
+  {"id": "A-002", "source": "auditd", "message": "useradd name=support executed by uid=1003 (deploy) via sudo", "host": "srv-web01", "time": "2026-10-15T02:17:40Z"},
+  {"id": "A-003", "source": "waf", "message": "SQLi signature matched: UNION SELECT on /products.php from 198.51.100.77", "host": "waf-01", "time": "2026-10-15T14:04:05Z"},
+  {"id": "A-004", "source": "ids", "message": "Request to /uploads/cmd.php?c=id returned 200 from 198.51.100.77", "host": "srv-web01", "time": "2026-10-15T14:06:11Z"},
+  {"id": "A-005", "source": "dns-monitor", "message": "High volume of long TXT/A queries to *.t.exfil-demo.example.invalid from 10.0.0.23", "host": "dns-01", "time": "2026-10-15T15:30:30Z"},
+  {"id": "A-006", "source": "edr", "message": "Scheduled task created by user svc-backup outside maintenance window", "host": "wks-014", "time": "2026-10-15T03:02:11Z"},
+  {"id": "A-007", "source": "mail-gw", "message": "Attachment invoice_2026.pdf.exe quarantined for user bob@corp.example", "host": "mail-gw-01", "time": "2026-10-15T09:40:55Z"},
+  {"id": "A-008", "source": "ids", "message": "ICMP echo sweep 10.0.0.0/24 from 10.0.0.77", "host": "ids-01", "time": "2026-10-15T11:21:30Z"}
+]
