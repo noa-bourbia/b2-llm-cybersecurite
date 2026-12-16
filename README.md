@@ -4,7 +4,7 @@ TP de Bachelor 2 Cybersécurité (La Plateforme) : prompt engineering, analyse d
 
 **Règle du TP : le LLM propose, l'humain valide.** Toutes les données sont fictives.
 
-LLM utilisé : **Claude** (Anthropic), en chat pour les jobs 01 à 06, et par API pour les jobs 07 et 08 et le projet. Le modèle exact est noté dans [`journal_prompts.md`](journal_prompts.md).
+LLM utilisé : **Claude** (Anthropic), **par l'abonnement, sans clé d'API** : en chat pour les jobs 01 à 06, et par Claude Code (`claude -p`) depuis les scripts des jobs 07, 08 et du projet. Le modèle exact est noté dans [`journal_prompts.md`](journal_prompts.md).
 
 ## Structure
 
@@ -23,15 +23,24 @@ LLM utilisé : **Claude** (Anthropic), en chat pour les jobs 01 à 06, et par AP
 | `projet/` | Pipeline de triage d'incident (logs → LLM → rapport + vérification humaine) | à faire |
 | `CHARTE.md` | Charte d'usage des LLM pour une équipe SOC / pentest | à faire |
 
-## Configuration de l'API (jobs 07, 08, projet)
+## Appeler Claude depuis un script (jobs 07, 08, projet)
+
+Pas de clé d'API : `llm_client.py` (copie adaptée dans `job07/` et `job08/`, original dans `annexes/`) lance `claude -p`, la version non interactive de Claude Code, connectée au compte Claude. Le reste du code du TP (`ask(messages)`) ne change pas.
 
 ```bash
-cp .env.example .env      # puis remplir la clé et le modèle
-git check-ignore -v .env  # doit afficher une ligne : .env n'ira jamais sur GitHub
+claude                        # une seule fois : se connecter avec /login
 pip install requests flask
+cd job07 && python llm_client.py test   # doit afficher : OK
 ```
 
-Aucune clé d'API, aucun secret dans le dépôt, historique compris.
+Réglages facultatifs dans `.env` (voir `.env.example`) : le modèle (`sonnet`, `haiku`, `opus`) ou le secours Ollama en local.
+
+**Écarts avec le sujet, à assumer dans les rendus :**
+- pas de réglage de la température avec `claude -p` (question du job 07) : la variabilité se mesure à température par défaut ;
+- `claude -p` ne prend qu'un message : une conversation est mise à plat en un seul texte, le prompt système reste séparé ;
+- la limite est celle de l'abonnement, pas une erreur HTTP 429.
+
+L'appel est durci comme le demande la checklist du job 06 : pas de shell, aucun outil, aucun serveur MCP, pas de session gardée, dossier temporaire vide, clés d'API retirées de l'environnement.
 
 ## Sécurité
 
