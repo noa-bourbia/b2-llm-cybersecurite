@@ -1,0 +1,23 @@
+title: Tunnel DNS probable - sous-domaines longs encodés ou zone exfil-demo
+status: experimental
+description: Requêtes DNS avec un label long de type base32 ou vers la zone observée dans l'exercice
+logsource:
+  category: dns
+detection:
+  selection_zone:
+    query|endswith: '.t.exfil-demo.example.invalid'
+  selection_label:
+    query|re: '^[a-z2-7]{40,}\.'
+  condition: selection_zone or selection_label
+fields:
+  - client
+  - query
+  - type
+falsepositives:
+  - CDN ou services de sécurité utilisant de longs labels (à filtrer par liste blanche)
+level: high
+tags:
+  - attack.command_and_control
+  - attack.t1071.004
+  - attack.exfiltration
+  - attack.t1048.003

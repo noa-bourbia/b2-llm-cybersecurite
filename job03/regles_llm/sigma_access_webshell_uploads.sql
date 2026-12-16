@@ -1,0 +1,1 @@
+SELECT * FROM logs WHERE `cs-method`='GET' AND `cs-uri-stem` LIKE '%/uploads/%' ESCAPE '\' AND `cs-uri-stem` LIKE '%.php' ESCAPE '\' AND (`cs-uri-query` LIKE '%c=%' ESCAPE '\' OR `cs-uri-query` LIKE '%cmd=%' ESCAPE '\')

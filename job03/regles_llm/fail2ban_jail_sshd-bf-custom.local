@@ -1,0 +1,10 @@
+# Jail proposée par le LLM (job03/reponses/auth.md), recopiée telle quelle.
+[sshd-bf-custom]
+enabled  = true
+filter   = sshd-bf-custom
+port     = ssh
+logpath  = /var/log/auth.log
+backend  = auto
+maxretry = 5
+findtime = 120
+bantime  = 3600

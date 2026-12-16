@@ -1,0 +1,14 @@
+title: Accès à un script PHP dans un répertoire d'upload avec paramètre de commande
+status: experimental
+logsource:
+  category: webserver
+detection:
+  selection:
+    cs-method: 'GET'
+    cs-uri-stem|contains: '/uploads/'
+    cs-uri-stem|endswith: '.php'
+    cs-uri-query|contains:
+      - 'c='
+      - 'cmd='
+  condition: selection
+level: critical

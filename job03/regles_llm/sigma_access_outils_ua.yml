@@ -1,0 +1,11 @@
+title: Outils de scan/exploitation web par User-Agent
+status: experimental
+logsource:
+  category: webserver
+detection:
+  selection:
+    c-useragent|contains:
+      - 'sqlmap'
+      - 'gobuster'
+  condition: selection
+level: high
