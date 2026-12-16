@@ -6,7 +6,7 @@ TP de Bachelor 2 Cybersécurité (La Plateforme) : prompt engineering, analyse d
 
 LLM utilisé : **Claude** (Anthropic), **par l'abonnement, sans clé d'API** : en chat pour les jobs 01 à 06, et par Claude Code (`claude -p`) depuis les scripts des jobs 07, 08 et du projet. Le modèle exact est noté dans [`journal_prompts.md`](journal_prompts.md).
 
-Présentation rapide (7 diapos, flèches ← →) : [`presentation.html`](presentation.html).
+Présentation (7 diapos) : [`presentation.pptx`](presentation.pptx) (PowerPoint) ou [`presentation.html`](presentation.html) (navigateur, flèches ← →). Générateur : `presentation_build.js`.
 
 ## Structure
 
