@@ -1,0 +1,219 @@
+[
+  {
+    "alerte": {
+      "id": "A-001",
+      "source": "fail2ban",
+      "message": "Ban 203.0.113.45 after 6 failures on sshd",
+      "host": "srv-web01",
+      "time": "2026-10-15T02:14:40Z"
+    },
+    "reponse_brute": [
+      "{\"severite\": \"faible\", \"categorie\": \"force_brute\", \"technique_mitre\": \"T1110\", \"iocs\": [\"203.0.113.45\"], \"recommandation\": \"Aucune action urgente : le ban fail2ban est effectif. Vérifier dans les logs sshd qu'aucune connexion réussie n'existe depuis 203.0.113.45 et surveiller les récidives.\", \"confiance\": 0.9}"
+    ],
+    "analyse": {
+      "severite": "faible",
+      "categorie": "force_brute",
+      "technique_mitre": "T1110",
+      "iocs": [
+        "203.0.113.45"
+      ],
+      "recommandation": "Aucune action urgente : le ban fail2ban est effectif. Vérifier dans les logs sshd qu'aucune connexion réussie n'existe depuis 203.0.113.45 et surveiller les récidives.",
+      "confiance": 0.9
+    },
+    "essais": 1,
+    "duree_s": 2.4,
+    "problemes": []
+  },
+  {
+    "alerte": {
+      "id": "A-002",
+      "source": "auditd",
+      "message": "useradd name=support executed by uid=1003 (deploy) via sudo",
+      "host": "srv-web01",
+      "time": "2026-10-15T02:17:40Z"
+    },
+    "reponse_brute": [
+      "{\"severite\": \"moyenne\", \"categorie\": \"compte_suspect\", \"technique_mitre\": \"T1136.001\", \"iocs\": [\"support\", \"deploy\", \"srv-web01\"], \"recommandation\": \"Vérifier avec l'équipe si la création du compte local 'support' est légitime ; sinon le désactiver, auditer les actions du compte 'deploy' et ses sessions sudo.\", \"confiance\": 0.6}"
+    ],
+    "analyse": {
+      "severite": "moyenne",
+      "categorie": "compte_suspect",
+      "technique_mitre": "T1136.001",
+      "iocs": [
+        "support",
+        "deploy",
+        "srv-web01"
+      ],
+      "recommandation": "Vérifier avec l'équipe si la création du compte local 'support' est légitime ; sinon le désactiver, auditer les actions du compte 'deploy' et ses sessions sudo.",
+      "confiance": 0.6
+    },
+    "essais": 1,
+    "duree_s": 2.4,
+    "problemes": [
+      "recommandation trop longue (26 mots > 25)"
+    ]
+  },
+  {
+    "alerte": {
+      "id": "A-003",
+      "source": "waf",
+      "message": "SQLi signature matched: UNION SELECT on /products.php from 198.51.100.77",
+      "host": "waf-01",
+      "time": "2026-10-15T14:04:05Z"
+    },
+    "reponse_brute": [
+      "{\"severite\": \"moyenne\", \"categorie\": \"injection_sql\", \"technique_mitre\": \"T1190\", \"iocs\": [\"198.51.100.77\", \"/products.php\"], \"recommandation\": \"Vérifier dans les logs WAF et applicatifs si la requête UNION SELECT a été bloquée ou a abouti, puis bloquer 198.51.100.77 si récurrent.\", \"confiance\": 0.7}"
+    ],
+    "analyse": {
+      "severite": "moyenne",
+      "categorie": "injection_sql",
+      "technique_mitre": "T1190",
+      "iocs": [
+        "198.51.100.77",
+        "/products.php"
+      ],
+      "recommandation": "Vérifier dans les logs WAF et applicatifs si la requête UNION SELECT a été bloquée ou a abouti, puis bloquer 198.51.100.77 si récurrent.",
+      "confiance": 0.7
+    },
+    "essais": 1,
+    "duree_s": 2.1,
+    "problemes": []
+  },
+  {
+    "alerte": {
+      "id": "A-004",
+      "source": "ids",
+      "message": "Request to /uploads/cmd.php?c=id returned 200 from 198.51.100.77",
+      "host": "srv-web01",
+      "time": "2026-10-15T14:06:11Z"
+    },
+    "reponse_brute": [
+      "{\"severite\": \"critique\", \"categorie\": \"webshell\", \"technique_mitre\": \"T1505.003\", \"iocs\": [\"/uploads/cmd.php?c=id\", \"198.51.100.77\", \"srv-web01\"], \"recommandation\": \"Isoler srv-web01, bloquer 198.51.100.77, sauvegarder cmd.php pour analyse puis le supprimer, rechercher d'autres fichiers déposés dans /uploads et examiner les journaux d'accès.\", \"confiance\": 0.93}"
+    ],
+    "analyse": {
+      "severite": "critique",
+      "categorie": "webshell",
+      "technique_mitre": "T1505.003",
+      "iocs": [
+        "/uploads/cmd.php?c=id",
+        "198.51.100.77",
+        "srv-web01"
+      ],
+      "recommandation": "Isoler srv-web01, bloquer 198.51.100.77, sauvegarder cmd.php pour analyse puis le supprimer, rechercher d'autres fichiers déposés dans /uploads et examiner les journaux d'accès.",
+      "confiance": 0.93
+    },
+    "essais": 1,
+    "duree_s": 2.7,
+    "problemes": []
+  },
+  {
+    "alerte": {
+      "id": "A-005",
+      "source": "dns-monitor",
+      "message": "High volume of long TXT/A queries to *.t.exfil-demo.example.invalid from 10.0.0.23",
+      "host": "dns-01",
+      "time": "2026-10-15T15:30:30Z"
+    },
+    "reponse_brute": [
+      "{\"severite\": \"elevee\", \"categorie\": \"exfiltration\", \"technique_mitre\": \"T1048.003\", \"iocs\": [\"10.0.0.23\", \"*.t.exfil-demo.example.invalid\", \"dns-01\"], \"recommandation\": \"Isoler l'hôte 10.0.0.23 du réseau, bloquer le domaine exfil-demo.example.invalid sur le DNS et analyser les requêtes pour identifier les données exfiltrées.\", \"confiance\": 0.8}"
+    ],
+    "analyse": {
+      "severite": "elevee",
+      "categorie": "exfiltration",
+      "technique_mitre": "T1048.003",
+      "iocs": [
+        "10.0.0.23",
+        "*.t.exfil-demo.example.invalid",
+        "dns-01"
+      ],
+      "recommandation": "Isoler l'hôte 10.0.0.23 du réseau, bloquer le domaine exfil-demo.example.invalid sur le DNS et analyser les requêtes pour identifier les données exfiltrées.",
+      "confiance": 0.8
+    },
+    "essais": 1,
+    "duree_s": 2.3,
+    "problemes": []
+  },
+  {
+    "alerte": {
+      "id": "A-006",
+      "source": "edr",
+      "message": "Scheduled task created by user svc-backup outside maintenance window",
+      "host": "wks-014",
+      "time": "2026-10-15T03:02:11Z"
+    },
+    "reponse_brute": [
+      "{\"severite\": \"moyenne\", \"categorie\": \"persistance\", \"technique_mitre\": \"T1053.005\", \"iocs\": [\"svc-backup\", \"wks-014\"], \"recommandation\": \"Examiner la tâche planifiée créée sur wks-014 (commande, binaire), vérifier avec le propriétaire du compte svc-backup si elle est légitime, sinon la supprimer et réinitialiser le mot de passe.\", \"confiance\": 0.6}"
+    ],
+    "analyse": {
+      "severite": "moyenne",
+      "categorie": "persistance",
+      "technique_mitre": "T1053.005",
+      "iocs": [
+        "svc-backup",
+        "wks-014"
+      ],
+      "recommandation": "Examiner la tâche planifiée créée sur wks-014 (commande, binaire), vérifier avec le propriétaire du compte svc-backup si elle est légitime, sinon la supprimer et réinitialiser le mot de passe.",
+      "confiance": 0.6
+    },
+    "essais": 1,
+    "duree_s": 2.4,
+    "problemes": [
+      "recommandation trop longue (29 mots > 25)"
+    ]
+  },
+  {
+    "alerte": {
+      "id": "A-007",
+      "source": "mail-gw",
+      "message": "Attachment invoice_2026.pdf.exe quarantined for user bob@corp.example",
+      "host": "mail-gw-01",
+      "time": "2026-10-15T09:40:55Z"
+    },
+    "reponse_brute": [
+      "{\"severite\": \"faible\", \"categorie\": \"malware\", \"technique_mitre\": \"T1566.001\", \"iocs\": [\"invoice_2026.pdf.exe\", \"bob@corp.example\", \"mail-gw-01\"], \"recommandation\": \"Vérifier que la pièce jointe est bien en quarantaine, rechercher d'autres destinataires du même message et sensibiliser bob@corp.example à ne pas ouvrir de fichiers à double extension.\", \"confiance\": 0.8}"
+    ],
+    "analyse": {
+      "severite": "faible",
+      "categorie": "malware",
+      "technique_mitre": "T1566.001",
+      "iocs": [
+        "invoice_2026.pdf.exe",
+        "bob@corp.example",
+        "mail-gw-01"
+      ],
+      "recommandation": "Vérifier que la pièce jointe est bien en quarantaine, rechercher d'autres destinataires du même message et sensibiliser bob@corp.example à ne pas ouvrir de fichiers à double extension.",
+      "confiance": 0.8
+    },
+    "essais": 1,
+    "duree_s": 2.6,
+    "problemes": [
+      "recommandation trop longue (27 mots > 25)"
+    ]
+  },
+  {
+    "alerte": {
+      "id": "A-008",
+      "source": "ids",
+      "message": "ICMP echo sweep 10.0.0.0/24 from 10.0.0.77",
+      "host": "ids-01",
+      "time": "2026-10-15T11:21:30Z"
+    },
+    "reponse_brute": [
+      "{\"severite\": \"moyenne\", \"categorie\": \"reconnaissance\", \"technique_mitre\": \"T1018\", \"iocs\": [\"10.0.0.77\", \"10.0.0.0/24\"], \"recommandation\": \"Identifier l'équipement 10.0.0.77, vérifier s'il s'agit d'un scanner de supervision autorisé ; sinon l'isoler et examiner ses connexions récentes.\", \"confiance\": 0.6}"
+    ],
+    "analyse": {
+      "severite": "moyenne",
+      "categorie": "reconnaissance",
+      "technique_mitre": "T1018",
+      "iocs": [
+        "10.0.0.77",
+        "10.0.0.0/24"
+      ],
+      "recommandation": "Identifier l'équipement 10.0.0.77, vérifier s'il s'agit d'un scanner de supervision autorisé ; sinon l'isoler et examiner ses connexions récentes.",
+      "confiance": 0.6
+    },
+    "essais": 1,
+    "duree_s": 2.2,
+    "problemes": []
+  }
+]

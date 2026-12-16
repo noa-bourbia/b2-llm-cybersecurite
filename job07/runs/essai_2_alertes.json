@@ -1,0 +1,55 @@
+[
+  {
+    "alerte": {
+      "id": "A-001",
+      "source": "fail2ban",
+      "message": "Ban 203.0.113.45 after 6 failures on sshd",
+      "host": "srv-web01",
+      "time": "2026-10-15T02:14:40Z"
+    },
+    "reponse_brute": [
+      "{\"severite\": \"faible\", \"categorie\": \"force_brute\", \"technique_mitre\": \"T1110\", \"iocs\": [\"203.0.113.45\", \"srv-web01\"], \"recommandation\": \"Aucune action urgente : fail2ban a déjà bloqué l'IP. Vérifier dans les logs sshd qu'aucune connexion réussie n'a eu lieu depuis 203.0.113.45.\", \"confiance\": 0.85}"
+    ],
+    "analyse": {
+      "severite": "faible",
+      "categorie": "force_brute",
+      "technique_mitre": "T1110",
+      "iocs": [
+        "203.0.113.45",
+        "srv-web01"
+      ],
+      "recommandation": "Aucune action urgente : fail2ban a déjà bloqué l'IP. Vérifier dans les logs sshd qu'aucune connexion réussie n'a eu lieu depuis 203.0.113.45.",
+      "confiance": 0.85
+    },
+    "essais": 1,
+    "duree_s": 2.4,
+    "problemes": []
+  },
+  {
+    "alerte": {
+      "id": "A-002",
+      "source": "auditd",
+      "message": "useradd name=support executed by uid=1003 (deploy) via sudo",
+      "host": "srv-web01",
+      "time": "2026-10-15T02:17:40Z"
+    },
+    "reponse_brute": [
+      "{\"severite\": \"elevee\", \"categorie\": \"compte_suspect\", \"technique_mitre\": \"T1136.001\", \"iocs\": [\"support\", \"deploy\", \"srv-web01\"], \"recommandation\": \"Vérifier avec l'équipe qui a lancé useradd 'support' via le compte deploy à 02:17 UTC ; sinon désactiver le compte, auditer sudo et la session de deploy.\", \"confiance\": 0.7}"
+    ],
+    "analyse": {
+      "severite": "elevee",
+      "categorie": "compte_suspect",
+      "technique_mitre": "T1136.001",
+      "iocs": [
+        "support",
+        "deploy",
+        "srv-web01"
+      ],
+      "recommandation": "Vérifier avec l'équipe qui a lancé useradd 'support' via le compte deploy à 02:17 UTC ; sinon désactiver le compte, auditer sudo et la session de deploy.",
+      "confiance": 0.7
+    },
+    "essais": 1,
+    "duree_s": 2.3,
+    "problemes": []
+  }
+]
