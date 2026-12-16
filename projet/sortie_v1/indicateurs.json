@@ -1,0 +1,287 @@
+{
+  "auth": {
+    "par_ip": {
+      "192.0.2.10": {
+        "echecs_ssh": 0,
+        "comptes_vises": [],
+        "connexions_reussies": [
+          {
+            "compte": "alice",
+            "methode": "publickey",
+            "heure": "Oct 14 08:02:11",
+            "preuve": "auth.log:L1"
+          },
+          {
+            "compte": "alice",
+            "methode": "publickey",
+            "heure": "Oct 15 08:05:20",
+            "preuve": "auth.log:L72"
+          }
+        ],
+        "succes_apres_echecs": false,
+        "premiere": "Oct 14 08:02:11",
+        "derniere": "Oct 15 08:05:20",
+        "preuves": "auth.log:L1 à auth.log:L72",
+        "suspect": false
+      },
+      "203.0.113.45": {
+        "echecs_ssh": 47,
+        "comptes_vises": [
+          "admin",
+          "deploy",
+          "ftpuser",
+          "git",
+          "guest",
+          "oracle",
+          "pi",
+          "postgres",
+          "root",
+          "test",
+          "ubuntu",
+          "user"
+        ],
+        "connexions_reussies": [
+          {
+            "compte": "deploy",
+            "methode": "password",
+            "heure": "Oct 15 02:16:12",
+            "preuve": "auth.log:L63"
+          }
+        ],
+        "succes_apres_echecs": true,
+        "premiere": "Oct 15 02:14:04",
+        "derniere": "Oct 15 02:16:12",
+        "preuves": "auth.log:L7 à auth.log:L63",
+        "suspect": true
+      }
+    },
+    "actions_privilegiees": [
+      {
+        "type": "sudo",
+        "compte": "alice",
+        "commande": "/usr/bin/apt update",
+        "heure": "Oct 14 12:40:37",
+        "preuve": "auth.log:L5"
+      },
+      {
+        "type": "sudo",
+        "compte": "deploy",
+        "commande": "/usr/sbin/useradd -m -s /bin/bash support",
+        "heure": "Oct 15 02:17:40",
+        "preuve": "auth.log:L65"
+      },
+      {
+        "type": "systeme",
+        "processus": "useradd",
+        "texte": "new user: name=support, UID=1004, GID=1004, home=/home/support, shell=/bin/bash",
+        "heure": "Oct 15 02:17:40",
+        "preuve": "auth.log:L66"
+      },
+      {
+        "type": "sudo",
+        "compte": "deploy",
+        "commande": "/usr/sbin/usermod -aG sudo support",
+        "heure": "Oct 15 02:17:55",
+        "preuve": "auth.log:L67"
+      },
+      {
+        "type": "systeme",
+        "processus": "crontab",
+        "texte": "(deploy) BEGIN EDIT (deploy)",
+        "heure": "Oct 15 02:18:30",
+        "preuve": "auth.log:L68"
+      },
+      {
+        "type": "systeme",
+        "processus": "crontab",
+        "texte": "(deploy) REPLACE (deploy)",
+        "heure": "Oct 15 02:18:41",
+        "preuve": "auth.log:L69"
+      },
+      {
+        "type": "systeme",
+        "processus": "crontab",
+        "texte": "(deploy) END EDIT (deploy)",
+        "heure": "Oct 15 02:18:41",
+        "preuve": "auth.log:L70"
+      }
+    ]
+  },
+  "access": {
+    "par_ip": {
+      "192.0.2.10": {
+        "requetes": 19,
+        "codes": {
+          "200": 19
+        },
+        "outils_detectes": [],
+        "user_agents": [
+          "Mozilla/5.0 (X11; Linux x86_64; rv:118.0) Gecko/20100101 Firefox/118.0"
+        ],
+        "motifs": {},
+        "post": [],
+        "premiere": "15/Oct/2026:09:11:27 +0000",
+        "derniere": "15/Oct/2026:14:23:30 +0000",
+        "suspect": false
+      },
+      "192.0.2.23": {
+        "requetes": 9,
+        "codes": {
+          "200": 9
+        },
+        "outils_detectes": [],
+        "user_agents": [
+          "Mozilla/5.0 (X11; Linux x86_64; rv:118.0) Gecko/20100101 Firefox/118.0"
+        ],
+        "motifs": {},
+        "post": [],
+        "premiere": "15/Oct/2026:09:14:16 +0000",
+        "derniere": "15/Oct/2026:14:24:41 +0000",
+        "suspect": false
+      },
+      "192.0.2.88": {
+        "requetes": 8,
+        "codes": {
+          "200": 8
+        },
+        "outils_detectes": [],
+        "user_agents": [
+          "Mozilla/5.0 (X11; Linux x86_64; rv:118.0) Gecko/20100101 Firefox/118.0"
+        ],
+        "motifs": {},
+        "post": [],
+        "premiere": "15/Oct/2026:09:21:15 +0000",
+        "derniere": "15/Oct/2026:10:04:43 +0000",
+        "suspect": false
+      },
+      "198.51.100.77": {
+        "requetes": 28,
+        "codes": {
+          "301": 1,
+          "404": 14,
+          "403": 1,
+          "200": 9,
+          "500": 3
+        },
+        "outils_detectes": [
+          "gobuster",
+          "sqlmap"
+        ],
+        "user_agents": [
+          "Mozilla/5.0 (X11; Linux x86_64; rv:118.0) Gecko/20100101 Firefox/118.0",
+          "gobuster/3.6",
+          "sqlmap/1.7.2#stable (https://sqlmap.org)"
+        ],
+        "motifs": {
+          "fichier_sensible": [
+            {
+              "uri": "/.git/config",
+              "code": 403,
+              "preuve": "access.log:L36"
+            },
+            {
+              "uri": "/.env",
+              "code": 404,
+              "preuve": "access.log:L37"
+            },
+            {
+              "uri": "/backup.zip",
+              "code": 404,
+              "preuve": "access.log:L38"
+            },
+            {
+              "uri": "/backup.sql",
+              "code": 200,
+              "preuve": "access.log:L39"
+            },
+            {
+              "uri": "/config.php.bak",
+              "code": 404,
+              "preuve": "access.log:L40"
+            }
+          ],
+          "injection_sql": [
+            {
+              "uri": "/products.php?id=1%20UNION%20SELECT%201,table_name,3%20FROM%20information_schema.tables--",
+              "code": 200,
+              "preuve": "access.log:L54"
+            },
+            {
+              "uri": "/products.php?id=1;SELECT%20SLEEP(5)--",
+              "code": 500,
+              "preuve": "access.log:L55"
+            }
+          ],
+          "webshell": [
+            {
+              "uri": "/uploads/cmd.php?c=id",
+              "code": 200,
+              "preuve": "access.log:L57"
+            },
+            {
+              "uri": "/uploads/cmd.php?c=cat%20/etc/passwd",
+              "code": 200,
+              "preuve": "access.log:L58"
+            }
+          ]
+        },
+        "post": [
+          {
+            "uri": "/uploads/",
+            "code": 200,
+            "preuve": "access.log:L56"
+          }
+        ],
+        "premiere": "15/Oct/2026:14:03:00 +0000",
+        "derniere": "15/Oct/2026:14:06:31 +0000",
+        "suspect": true
+      }
+    }
+  },
+  "dns": {
+    "par_client": {
+      "10.0.0.23": {
+        "requetes": 48,
+        "types": {
+          "A": 38,
+          "TXT": 10
+        },
+        "requetes_label_long": 40,
+        "domaines_parents_suspects": {
+          "t.exfil-demo.example.invalid": 40
+        },
+        "entropie_moyenne": 4.49,
+        "premiere": "15/Oct/2026 15:30:03",
+        "derniere": "15/Oct/2026 15:31:24",
+        "preuves": "dns.log:L26 à dns.log:L65",
+        "suspect": true
+      },
+      "10.0.0.15": {
+        "requetes": 10,
+        "types": {
+          "A": 10
+        },
+        "requetes_label_long": 0,
+        "domaines_parents_suspects": {},
+        "entropie_moyenne": null,
+        "premiere": null,
+        "derniere": null,
+        "preuves": "",
+        "suspect": false
+      },
+      "10.0.0.12": {
+        "requetes": 15,
+        "types": {
+          "A": 15
+        },
+        "requetes_label_long": 0,
+        "domaines_parents_suspects": {},
+        "entropie_moyenne": null,
+        "premiere": null,
+        "derniere": null,
+        "preuves": "",
+        "suspect": false
+      }
+    }
+  }
+}

@@ -1,0 +1,340 @@
+{
+  "resume": "Trois attaques distinctes sont visibles. Une attaque par force brute SSH depuis 203.0.113.45 a abouti à la compromission du compte deploy, suivie de la création d'un compte sudo « support » et d'une modification de crontab (persistance). Un scan puis une exploitation web depuis 198.51.100.77 (injection SQL, dépôt et usage d'un webshell cmd.php, accès à backup.sql) constituent une compromission avérée. Le client DNS 10.0.0.23 présente un schéma d'exfiltration/tunneling DNS vers t.exfil-demo.example.invalid. Aucune preuve ne relie formellement ces trois incidents entre eux.",
+  "gravite_globale": "critique",
+  "incidents": [
+    {
+      "id": "INC-1",
+      "titre": "Force brute SSH réussie, compte deploy compromis, persistance (compte support + crontab)",
+      "gravite": "critique",
+      "source_log": "auth.log",
+      "chronologie": [
+        {
+          "heure": "Oct 15 02:14:04",
+          "evenement": "Début des échecs SSH depuis 203.0.113.45 sur de nombreux comptes (47 échecs au total)",
+          "preuves": [
+            "auth.log:L7"
+          ]
+        },
+        {
+          "heure": "Oct 15 02:16:12",
+          "evenement": "Connexion SSH réussie par mot de passe sur le compte deploy depuis 203.0.113.45 après les échecs",
+          "preuves": [
+            "auth.log:L63"
+          ]
+        },
+        {
+          "heure": "Oct 15 02:17:40",
+          "evenement": "deploy crée via sudo l'utilisateur support (UID 1004, shell bash)",
+          "preuves": [
+            "auth.log:L65",
+            "auth.log:L66"
+          ]
+        },
+        {
+          "heure": "Oct 15 02:17:55",
+          "evenement": "deploy ajoute support au groupe sudo",
+          "preuves": [
+            "auth.log:L67"
+          ]
+        },
+        {
+          "heure": "Oct 15 02:18:30",
+          "evenement": "Édition puis remplacement de la crontab de deploy (contenu inconnu)",
+          "preuves": [
+            "auth.log:L68",
+            "auth.log:L69",
+            "auth.log:L70"
+          ]
+        }
+      ],
+      "iocs": [
+        {
+          "type": "ip",
+          "valeur": "203.0.113.45",
+          "preuves": [
+            "auth.log:L7",
+            "auth.log:L63"
+          ]
+        },
+        {
+          "type": "compte",
+          "valeur": "deploy",
+          "preuves": [
+            "auth.log:L63",
+            "auth.log:L65"
+          ]
+        },
+        {
+          "type": "compte",
+          "valeur": "support",
+          "preuves": [
+            "auth.log:L65",
+            "auth.log:L66",
+            "auth.log:L67"
+          ]
+        }
+      ],
+      "techniques_attack": [
+        {
+          "id": "T1110",
+          "nom": "Brute Force",
+          "preuves": [
+            "auth.log:L7",
+            "auth.log:L63"
+          ]
+        },
+        {
+          "id": "T1078",
+          "nom": "Valid Accounts",
+          "preuves": [
+            "auth.log:L63"
+          ]
+        },
+        {
+          "id": "T1136.001",
+          "nom": "Create Account: Local Account",
+          "preuves": [
+            "auth.log:L65",
+            "auth.log:L66"
+          ]
+        },
+        {
+          "id": "T1053.003",
+          "nom": "Scheduled Task/Job: Cron",
+          "preuves": [
+            "auth.log:L69"
+          ]
+        }
+      ],
+      "recommandations": [
+        "Isoler l'hôte, désactiver deploy et support, réinitialiser les identifiants, auditer la crontab de deploy et bloquer 203.0.113.45.",
+        "Désactiver l'authentification SSH par mot de passe, imposer les clés et fail2ban."
+      ],
+      "confiance": 0.93
+    },
+    {
+      "id": "INC-2",
+      "titre": "Reconnaissance web, injection SQL et webshell cmd.php (exécution de commandes)",
+      "gravite": "critique",
+      "source_log": "access.log",
+      "chronologie": [
+        {
+          "heure": "15/Oct/2026:14:03:00 +0000",
+          "evenement": "Début de l'activité de 198.51.100.77 avec outils gobuster et sqlmap",
+          "preuves": [
+            "access.log:L36"
+          ]
+        },
+        {
+          "heure": "15/Oct/2026:14:03:00 +0000",
+          "evenement": "Recherche de fichiers sensibles : /.git/config (403), /.env et /backup.zip (404), /backup.sql (200 : accessible), /config.php.bak (404)",
+          "preuves": [
+            "access.log:L36",
+            "access.log:L37",
+            "access.log:L38",
+            "access.log:L39",
+            "access.log:L40"
+          ]
+        },
+        {
+          "heure": "15/Oct/2026",
+          "evenement": "Injections SQL : UNION SELECT sur information_schema (200) et SLEEP(5) (500)",
+          "preuves": [
+            "access.log:L54",
+            "access.log:L55"
+          ]
+        },
+        {
+          "heure": "15/Oct/2026",
+          "evenement": "POST sur /uploads/ (200), probable dépôt du webshell",
+          "preuves": [
+            "access.log:L56"
+          ]
+        },
+        {
+          "heure": "15/Oct/2026",
+          "evenement": "Exécution de commandes via /uploads/cmd.php (id, cat /etc/passwd) avec réponse 200",
+          "preuves": [
+            "access.log:L57",
+            "access.log:L58"
+          ]
+        }
+      ],
+      "iocs": [
+        {
+          "type": "ip",
+          "valeur": "198.51.100.77",
+          "preuves": [
+            "access.log:L36",
+            "access.log:L57"
+          ]
+        },
+        {
+          "type": "user_agent",
+          "valeur": "gobuster/3.6",
+          "preuves": [
+            "access.log:L36"
+          ]
+        },
+        {
+          "type": "user_agent",
+          "valeur": "sqlmap/1.7.2#stable (https://sqlmap.org)",
+          "preuves": [
+            "access.log:L54"
+          ]
+        },
+        {
+          "type": "url",
+          "valeur": "/uploads/cmd.php?c=id",
+          "preuves": [
+            "access.log:L57"
+          ]
+        },
+        {
+          "type": "url",
+          "valeur": "/uploads/cmd.php?c=cat%20/etc/passwd",
+          "preuves": [
+            "access.log:L58"
+          ]
+        },
+        {
+          "type": "url",
+          "valeur": "/products.php?id=1%20UNION%20SELECT%201,table_name,3%20FROM%20information_schema.tables--",
+          "preuves": [
+            "access.log:L54"
+          ]
+        },
+        {
+          "type": "url",
+          "valeur": "/products.php?id=1;SELECT%20SLEEP(5)--",
+          "preuves": [
+            "access.log:L55"
+          ]
+        },
+        {
+          "type": "fichier",
+          "valeur": "/backup.sql",
+          "preuves": [
+            "access.log:L39"
+          ]
+        },
+        {
+          "type": "fichier",
+          "valeur": "/uploads/cmd.php",
+          "preuves": [
+            "access.log:L57"
+          ]
+        }
+      ],
+      "techniques_attack": [
+        {
+          "id": "T1595",
+          "nom": "Active Scanning",
+          "preuves": [
+            "access.log:L36",
+            "access.log:L37"
+          ]
+        },
+        {
+          "id": "T1190",
+          "nom": "Exploit Public-Facing Application",
+          "preuves": [
+            "access.log:L54",
+            "access.log:L55"
+          ]
+        },
+        {
+          "id": "T1505.003",
+          "nom": "Server Software Component: Web Shell",
+          "preuves": [
+            "access.log:L56",
+            "access.log:L57"
+          ]
+        },
+        {
+          "id": "T1059",
+          "nom": "Command and Scripting Interpreter",
+          "preuves": [
+            "access.log:L57",
+            "access.log:L58"
+          ]
+        }
+      ],
+      "recommandations": [
+        "Isoler le serveur web, supprimer /uploads/cmd.php, bloquer 198.51.100.77, restreindre l'upload et corriger l'injection SQL de products.php.",
+        "Retirer backup.sql de la racine web, évaluer sa fuite et renouveler les secrets potentiellement exposés."
+      ],
+      "confiance": 0.9
+    },
+    {
+      "id": "INC-3",
+      "titre": "Tunneling / exfiltration DNS depuis 10.0.0.23",
+      "gravite": "elevee",
+      "source_log": "dns.log",
+      "chronologie": [
+        {
+          "heure": "15/Oct/2026 15:30:03",
+          "evenement": "Début de requêtes DNS anormales de 10.0.0.23 : 48 requêtes dont 40 à label long vers t.exfil-demo.example.invalid, entropie moyenne 4.49, dont 10 TXT",
+          "preuves": [
+            "dns.log:L26"
+          ]
+        },
+        {
+          "heure": "15/Oct/2026 15:31:24",
+          "evenement": "Dernière requête de la série suspecte",
+          "preuves": [
+            "dns.log:L65"
+          ]
+        }
+      ],
+      "iocs": [
+        {
+          "type": "ip",
+          "valeur": "10.0.0.23",
+          "preuves": [
+            "dns.log:L26",
+            "dns.log:L65"
+          ]
+        },
+        {
+          "type": "domaine",
+          "valeur": "t.exfil-demo.example.invalid",
+          "preuves": [
+            "dns.log:L26",
+            "dns.log:L65"
+          ]
+        }
+      ],
+      "techniques_attack": [
+        {
+          "id": "T1048",
+          "nom": "Exfiltration Over Alternative Protocol",
+          "preuves": [
+            "dns.log:L26",
+            "dns.log:L65"
+          ]
+        },
+        {
+          "id": "T1071.004",
+          "nom": "Application Layer Protocol: DNS",
+          "preuves": [
+            "dns.log:L26",
+            "dns.log:L65"
+          ]
+        }
+      ],
+      "recommandations": [
+        "Isoler 10.0.0.23, bloquer t.exfil-demo.example.invalid au résolveur et analyser le poste pour identifier le processus émetteur.",
+        "Mettre en place une détection des labels longs et d'entropie élevée sur le DNS."
+      ],
+      "confiance": 0.8
+    }
+  ],
+  "liens_entre_incidents": "Aucune preuve dans les indicateurs ne relie formellement les trois incidents : IP sources différentes (203.0.113.45, 198.51.100.77, 10.0.0.23) et journaux distincts. Seule la proximité temporelle du 15 Oct est observée, ce qui est insuffisant. Il est possible mais non démontré que 10.0.0.23 soit un hôte compromis par l'un des deux autres vecteurs.",
+  "limites": [
+    "Le contenu de la crontab de deploy et les données servies par backup.sql ne sont pas visibles.",
+    "Rien ne prouve que le dépôt du webshell vienne de la requête POST /uploads/ (inférence), ni le contenu exfiltré par DNS.",
+    "Les logs ne disent pas si les trois événements concernent les mêmes machines ni si l'exfiltration DNS a abouti.",
+    "Seules les IP et lignes extraites automatiquement sont analysées ; l'activité hors de ces indicateurs n'est pas couverte."
+  ]
+}
