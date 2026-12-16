@@ -67,7 +67,7 @@ Légende : ✅ **confirmée** (les lignes citées le prouvent) · 🟡 **non pro
 | Tunnel DNS / exfiltration | L26-L65 | très probable ; le LLM le marque « hypothèse » | 🟡 |
 | T1071.004, T1048.003, T1132.001 | – | existent ; T1048.003 s'appelle en entier « Exfiltration Over Alternative Protocol: Exfiltration Over Unencrypted Non-C2 Protocol » | ✅ |
 
-**Bilan :** 33 affirmations contrôlées : **27 confirmées, 5 non prouvées (dont 4 signalées comme hypothèses par le LLM), 1 fausse (imprécision)**. **Aucun numéro de ligne inventé** : toutes les références vérifiées pointent la bonne ligne.
+**Bilan :** 33 affirmations contrôlées : **27 confirmées, 5 non prouvées (dont 3 que le LLM avait lui-même marquées « hypothèse »), 1 fausse (imprécision)**. **Aucun numéro de ligne inventé** : toutes les références vérifiées pointent la bonne ligne.
 
 ## 2. Test des règles de détection
 
