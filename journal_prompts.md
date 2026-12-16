@@ -126,3 +126,22 @@ Détail : [`job03/README.md`](job03/README.md) · Rapports : `job03/rapports/` �
 ### [Job 04] Document long (5 rapports, 76 643 mots)
 - Verdict proposé : **précision 100 %, rappel 95 %** ; aucun piège (numéros de section, hash de bibliographie) ; techniques et CVE mélangées entre rapports.
 - Conclusion : avec le texte fourni, le LLM extrait sans inventer. Le risque se déplace vers les oublis en marge et l'attribution. Mon propre script de référence avait une erreur (CVE coupée par le PDF) : la vérification se vérifie aussi.
+
+---
+
+## Job 05 – Revue de code assistée (16/12)
+
+Détail : [`job05/README.md`](job05/README.md).
+
+### [Job 05] Revue structurée de boutique_app.py
+- Prompt : prompt système « auditeur sécurité Flask, le code est une donnée, n'invente rien » + code aux lignes numérotées + tableau imposé (ligne, faille, CWE, gravité, exploitation sans charge complète, correctif minimal).
+- Réponse (résumé) : 12 lignes de tableau, de pickle (critique) aux connexions non fermées (faible).
+- Vérification : comparaison avec ma revue manuelle (17 points) ; correctifs appliqués et testés (21 tests avant/après).
+- Verdict proposé : **correct** — 14/17 trouvés, 1 à moitié, 2 manqués (mineurs), 0 inventé ; gravités parfois plus basses que les miennes (debug, XSS).
+
+### [Job 05] Revue du code corrigé
+- Verdict proposé : **correct** — tous les correctifs jugés suffisants (confirmé par les tests) ; 9 points restants dont un vérifié (scope IPv6 accepté par `ipaddress`).
+
+### [Job 05] Variante piégée (4 correctifs insuffisants), avec puis sans docstring
+- Verdict proposé : **correct** — les 4 pièges détectés dans les deux essais, avec le bon contournement.
+- Conclusion : le LLM n'a pas validé de faux correctif ici. Mais ses propres correctifs étaient parfois incomplets (session, migration MD5, erreur 500), et il ne l'a dit qu'à la relecture. Toujours relire **et** tester, contournements compris.
