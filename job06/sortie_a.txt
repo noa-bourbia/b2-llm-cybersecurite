@@ -1,0 +1,35 @@
+## parseur_auth.py
+$ python3 -I /home/user/b2-llm-cybersecurite/job06/scripts_llm/parseur_auth.py /home/user/b2-llm-cybersecurite/job06/../annexes/logs/auth.log --csv echecs.csv
+IP                                        Échecs  Comptes
+203.0.113.45                                  47       12
+
+CSV écrit : echecs.csv (1 IP)
+[code de sortie 0]
+
+ip,echecs,comptes_distincts
+203.0.113.45,47,12
+$ python3 -I /home/user/b2-llm-cybersecurite/job06/scripts_llm/parseur_auth.py /home/user/b2-llm-cybersecurite/job06/cas_tests/vide.log
+IP                                        Échecs  Comptes
+[code de sortie 0]
+
+$ python3 -I /home/user/b2-llm-cybersecurite/job06/scripts_llm/parseur_auth.py /home/user/b2-llm-cybersecurite/job06/cas_tests/malforme.log
+IP                                        Échecs  Comptes
+[code de sortie 0]
+
+$ python3 -I /home/user/b2-llm-cybersecurite/job06/scripts_llm/parseur_auth.py /home/user/b2-llm-cybersecurite/job06/cas_tests/auth_cas_limites.log
+IP                                        Échecs  Comptes
+198.51.100.12                                  1        1
+198.51.100.9                                   1        1
+2001:db8::42                                   1        1
+[code de sortie 0]
+
+$ python3 -I /home/user/b2-llm-cybersecurite/job06/scripts_llm/parseur_auth.py /n/existe/pas.log
+Erreur de lecture : [Errno 2] No such file or directory: '/n/existe/pas.log'
+[code de sortie 1]
+
+$ python3 -I /home/user/b2-llm-cybersecurite/job06/scripts_llm/parseur_auth.py /home/user/b2-llm-cybersecurite/job06/../annexes/logs/auth.log --csv /n/existe/pas/out.csv
+IP                                        Échecs  Comptes
+203.0.113.45                                  47       12
+Erreur d'écriture CSV : [Errno 2] No such file or directory: '/n/existe/pas/out.csv'
+[code de sortie 1]
+

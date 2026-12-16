@@ -1,0 +1,15 @@
+# sshd_config d'exemple (FICTIF) pour le job 06 : réglages volontairement faibles
+Include /etc/ssh/sshd_config.d/*.conf
+Port 22
+Protocol 2
+PermitRootLogin yes
+PasswordAuthentication yes
+PermitEmptyPasswords no
+X11Forwarding yes
+MaxAuthTries 10
+PubkeyAuthentication yes
+#ClientAliveInterval 300
+
+Match User sauvegarde
+    PasswordAuthentication no
+    X11Forwarding no

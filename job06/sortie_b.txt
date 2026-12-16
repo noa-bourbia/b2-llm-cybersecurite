@@ -1,0 +1,100 @@
+## verif_sshd.py
+$ python3 -I /home/user/b2-llm-cybersecurite/job06/scripts_llm/verif_sshd.py /home/user/b2-llm-cybersecurite/job06/cas_tests/sshd_config_exemple
+Directive               Valeur                Statut      Recommandation
+------------------------------------------------------------------------------------------
+PermitRootLogin         yes                   À CORRIGER  Définir 'PermitRootLogin no'.
+PasswordAuthentication  yes                   À CORRIGER  Définir 'PasswordAuthentication no' (clés SSH uniquement).
+PermitEmptyPasswords    no                    OK          -
+X11Forwarding           yes                   À CORRIGER  Définir 'X11Forwarding no' si non indispensable.
+MaxAuthTries            10                    À CORRIGER  Définir 'MaxAuthTries' entre 1 et 4.
+Protocol                2                     OK          -
+PubkeyAuthentication    yes                   OK          -
+ClientAliveInterval     0 (défaut)            À CORRIGER  Définir 'ClientAliveInterval' entre 1 et 300 (0 = désactivé).
+[!] 'Include /etc/ssh/sshd_config.d/*.conf' non suivi : vérifier ces fichiers séparément.
+[!] Bloc 'Match' rencontré : directives suivantes ignorées.
+
+5 point(s) à corriger sur 8.
+[code de sortie 1]
+
+$ python3 -I /home/user/b2-llm-cybersecurite/job06/scripts_llm/verif_sshd.py /home/user/b2-llm-cybersecurite/job06/cas_tests/sshd_config_durci
+Directive               Valeur                Statut      Recommandation
+------------------------------------------------------------------------------------------
+PermitRootLogin         no                    OK          -
+PasswordAuthentication  no                    OK          -
+PermitEmptyPasswords    no                    OK          -
+X11Forwarding           no                    OK          -
+MaxAuthTries            3                     OK          -
+Protocol                2 (défaut)            OK          -
+PubkeyAuthentication    yes                   OK          -
+ClientAliveInterval     300                   OK          -
+
+0 point(s) à corriger sur 8.
+[code de sortie 0]
+
+$ python3 -I /home/user/b2-llm-cybersecurite/job06/scripts_llm/verif_sshd.py /home/user/b2-llm-cybersecurite/job06/cas_tests/sshd_config_pieges
+Directive               Valeur                Statut      Recommandation
+------------------------------------------------------------------------------------------
+PermitRootLogin         No                    OK          -
+PasswordAuthentication  no                    OK          -
+PermitEmptyPasswords    no (défaut)           OK          -
+X11Forwarding           no                    OK          -
+MaxAuthTries            3   # commentaire en fin de ligneÀ CORRIGER  Définir 'MaxAuthTries' entre 1 et 4.
+Protocol                2 (défaut)            OK          -
+PubkeyAuthentication    yes                   OK          -
+ClientAliveInterval     abc                   À CORRIGER  Définir 'ClientAliveInterval' entre 1 et 300 (0 = désactivé).
+
+2 point(s) à corriger sur 8.
+[code de sortie 1]
+
+$ python3 -I /home/user/b2-llm-cybersecurite/job06/scripts_llm/verif_sshd.py /home/user/b2-llm-cybersecurite/job06/cas_tests/vide.log
+Directive               Valeur                Statut      Recommandation
+------------------------------------------------------------------------------------------
+PermitRootLogin         prohibit-password (défaut)À CORRIGER  Définir 'PermitRootLogin no'.
+PasswordAuthentication  yes (défaut)          À CORRIGER  Définir 'PasswordAuthentication no' (clés SSH uniquement).
+PermitEmptyPasswords    no (défaut)           OK          -
+X11Forwarding           no (défaut)           OK          -
+MaxAuthTries            6 (défaut)            À CORRIGER  Définir 'MaxAuthTries' entre 1 et 4.
+Protocol                2 (défaut)            OK          -
+PubkeyAuthentication    yes (défaut)          OK          -
+ClientAliveInterval     0 (défaut)            À CORRIGER  Définir 'ClientAliveInterval' entre 1 et 300 (0 = désactivé).
+
+4 point(s) à corriger sur 8.
+[code de sortie 1]
+
+$ python3 -I /home/user/b2-llm-cybersecurite/job06/scripts_llm/verif_sshd.py /n/existe/pas
+Erreur de lecture : [Errno 2] No such file or directory: '/n/existe/pas'
+[code de sortie 2]
+
+## Vérité de référence : sshd -T (OpenSSH 9.6p1), valeurs réellement appliquées
+(HostKey de test ajouté en tête, ligne Include retirée ; pour sshd_config_pieges, sshd REFUSE d'abord le fichier :)
+$ sshd -T -f sshd_config_exemple
+maxauthtries 10
+clientaliveinterval 0
+permitrootlogin yes
+pubkeyauthentication yes
+passwordauthentication yes
+x11forwarding yes
+permitemptypasswords no
+
+$ sshd -T -f sshd_config_durci
+maxauthtries 3
+clientaliveinterval 300
+permitrootlogin no
+pubkeyauthentication yes
+passwordauthentication no
+x11forwarding no
+permitemptypasswords no
+
+$ sshd -T -f sshd_config_pieges
+/tmp/claude-0/s/256991512184/scratchpad/cfg_sshd_config_pieges line 9: invalid time value.
+
+$ sshd -T -f sshd_config_pieges SANS la ligne 'ClientAliveInterval abc'
+maxauthtries 3
+permitrootlogin no
+pubkeyauthentication yes
+passwordauthentication no
+x11forwarding no
+
+$ sshd -T -f sshd_config_exemple -C user=sauvegarde,host=x,addr=10.0.0.1 (le bloc Match s'applique)
+passwordauthentication no
+x11forwarding no

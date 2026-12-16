@@ -1,0 +1,8 @@
+# sshd_config d'exemple (FICTIF) durci
+PermitRootLogin no
+PasswordAuthentication no
+PermitEmptyPasswords no
+X11Forwarding no
+MaxAuthTries 3
+PubkeyAuthentication yes
+ClientAliveInterval 300

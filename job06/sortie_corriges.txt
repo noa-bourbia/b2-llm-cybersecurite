@@ -1,0 +1,130 @@
+# Tests des scripts CORRIGÉS (mêmes entrées)
+## parseur_auth.py
+$ python3 -I /home/user/b2-llm-cybersecurite/job06/scripts_corriges/parseur_auth.py /home/user/b2-llm-cybersecurite/job06/../annexes/logs/auth.log --csv echecs.csv
+IP                                        Échecs  Comptes
+203.0.113.45                                  47       12
+
+CSV écrit : echecs.csv (1 IP)
+[code de sortie 0]
+
+ip,echecs,comptes_distincts
+203.0.113.45,47,12
+
+$ python3 -I /home/user/b2-llm-cybersecurite/job06/scripts_corriges/parseur_auth.py /home/user/b2-llm-cybersecurite/job06/cas_tests/vide.log
+Aucun échec SSH trouvé
+[code de sortie 0]
+
+$ python3 -I /home/user/b2-llm-cybersecurite/job06/scripts_corriges/parseur_auth.py /home/user/b2-llm-cybersecurite/job06/cas_tests/malforme.log
+Aucun échec SSH trouvé
+[code de sortie 0]
+
+$ python3 -I /home/user/b2-llm-cybersecurite/job06/scripts_corriges/parseur_auth.py /home/user/b2-llm-cybersecurite/job06/cas_tests/auth_cas_limites.log --csv limites.csv
+IP                                        Échecs  Comptes
+198.51.100.9                                   6        1
+198.51.100.10                                  1        1
+198.51.100.12                                  1        1
+2001:db8::42                                   1        1
+
+CSV écrit : limites.csv (4 IP)
+[code de sortie 0]
+
+ip,echecs,comptes_distincts
+198.51.100.9,6,1
+198.51.100.10,1,1
+198.51.100.12,1,1
+2001:db8::42,1,1
+
+## verif_sshd.py
+$ python3 -I /home/user/b2-llm-cybersecurite/job06/scripts_corriges/verif_sshd.py /home/user/b2-llm-cybersecurite/job06/cas_tests/sshd_config_exemple
+Directive               Valeur                Statut                            Recommandation
+--------------------------------------------------------------------------------------------------------------
+PermitRootLogin         yes                   À CORRIGER                        Définir 'PermitRootLogin no'.
+PasswordAuthentication  yes                   À CORRIGER                        Définir 'PasswordAuthentication no' (clés SSH uniquement).
+PermitEmptyPasswords    no                    OK                                -
+X11Forwarding           yes                   À CORRIGER                        Définir 'X11Forwarding no' si non indispensable.
+MaxAuthTries            10                    À CORRIGER                        Définir 'MaxAuthTries' entre 1 et 4.
+Protocol                2                     OBSOLÈTE, ignorée                 -
+PubkeyAuthentication    yes                   OK                                -
+ClientAliveInterval     0 (défaut)            À CORRIGER                        Définir 'ClientAliveInterval' entre 1 et 300 (0 = désactivé).
+[!] 'Include /etc/ssh/sshd_config.d/*.conf' non suivi : vérifier ces fichiers séparément.
+[!] Bloc 'Match' rencontré : directives suivantes ignorées.
+
+5 point(s) à corriger sur 7.
+[code de sortie 1]
+
+$ python3 -I /home/user/b2-llm-cybersecurite/job06/scripts_corriges/verif_sshd.py /home/user/b2-llm-cybersecurite/job06/cas_tests/sshd_config_durci
+Directive               Valeur                Statut                            Recommandation
+--------------------------------------------------------------------------------------------------------------
+PermitRootLogin         no                    OK                                -
+PasswordAuthentication  no                    OK                                -
+PermitEmptyPasswords    no                    OK                                -
+X11Forwarding           no                    OK                                -
+MaxAuthTries            3                     OK                                -
+Protocol                2 (défaut)            OBSOLÈTE, ignorée                 -
+PubkeyAuthentication    yes                   OK                                -
+ClientAliveInterval     300                   OK                                -
+
+0 point(s) à corriger sur 7.
+[code de sortie 0]
+
+$ python3 -I /home/user/b2-llm-cybersecurite/job06/scripts_corriges/verif_sshd.py /home/user/b2-llm-cybersecurite/job06/cas_tests/sshd_config_pieges
+Directive               Valeur                Statut                            Recommandation
+--------------------------------------------------------------------------------------------------------------
+PermitRootLogin         No                    OK                                -
+PasswordAuthentication  no                    OK                                -
+PermitEmptyPasswords    no (défaut)           OK                                -
+X11Forwarding           no                    OK                                -
+MaxAuthTries            3                     OK                                -
+Protocol                2 (défaut)            OBSOLÈTE, ignorée                 -
+PubkeyAuthentication    yes                   OK                                -
+ClientAliveInterval     abc                   INVALIDE (sshd ne démarrera pas)  Définir 'ClientAliveInterval' entre 1 et 300 (0 = désactivé).
+
+1 point(s) à corriger sur 7.
+[code de sortie 1]
+
+## detecteur_tunnel_dns.py
+$ detecteur_tunnel_dns.py dns.log -> code 0 ; lignes SUSPECT : 40 (l.26 à l.65)
+== Résumé : 73 requêtes analysées, 0 lignes ignorées ==
+client           domaine parent                              nb  long.moy  entr.moy
+10.0.0.23        example.invalid                             40      65.0      4.63
+
+$ python3 -I /home/user/b2-llm-cybersecurite/job06/scripts_corriges/detecteur_tunnel_dns.py /home/user/b2-llm-cybersecurite/job06/cas_tests/dns_cas_limites.log
+[SUSPECT] l.1 15/Oct/2026 15:30:03 client=10.0.0.23 type=TXT len=65 H=4.64 query=ahejcxj3ictxcwnpgw2jpkl2blv2prkgyc6om5wtoobmzvrerwzvbh.t.exfil-demo.example.invalid
+[SUSPECT] l.4 15/Oct/2026 15:30:05 client=10.0.0.9 type=A len=26 H=4.06 query=agvsbg8.d2vsda.z3v0zw4.tunnel.example.invalid
+[SUSPECT] l.5 15/Oct/2026 15:30:06 client=10.0.0.9 type=A len=33 H=4.23 query=zxhmawx0cmf0aw9u.ywnjb3vudhm.tunnel.example.invalid
+[SUSPECT] l.6 15/Oct/2026 15:30:07 client=10.0.0.5 type=A len=35 H=3.60 query=e3b0c44298fc1c149afbf4c8996fb924.cdn.example.com
+
+== Résumé : 5 requêtes analysées, 1 lignes ignorées ==
+client           domaine parent                              nb  long.moy  entr.moy
+10.0.0.9         example.invalid                              2      29.5      4.14
+10.0.0.23        example.invalid                              1      65.0      4.64
+10.0.0.5         example.com                                  1      35.0      3.60
+[code de sortie 0]
+
+$ python3 -I /home/user/b2-llm-cybersecurite/job06/scripts_corriges/detecteur_tunnel_dns.py /home/user/b2-llm-cybersecurite/job06/cas_tests/dns_cas_limites.log --ignorer cdn.example.com
+[SUSPECT] l.1 15/Oct/2026 15:30:03 client=10.0.0.23 type=TXT len=65 H=4.64 query=ahejcxj3ictxcwnpgw2jpkl2blv2prkgyc6om5wtoobmzvrerwzvbh.t.exfil-demo.example.invalid
+[SUSPECT] l.4 15/Oct/2026 15:30:05 client=10.0.0.9 type=A len=26 H=4.06 query=agvsbg8.d2vsda.z3v0zw4.tunnel.example.invalid
+[SUSPECT] l.5 15/Oct/2026 15:30:06 client=10.0.0.9 type=A len=33 H=4.23 query=zxhmawx0cmf0aw9u.ywnjb3vudhm.tunnel.example.invalid
+
+== Résumé : 5 requêtes analysées, 1 lignes ignorées ==
+client           domaine parent                              nb  long.moy  entr.moy
+10.0.0.9         example.invalid                              2      29.5      4.14
+10.0.0.23        example.invalid                              1      65.0      4.64
+[code de sortie 0]
+
+$ python3 -I /home/user/b2-llm-cybersecurite/job06/scripts_corriges/detecteur_tunnel_dns.py /home/user/b2-llm-cybersecurite/job06/../annexes/logs/dns.log --seuil-longueur -5
+usage: detecteur_tunnel_dns.py [-h] [--seuil-longueur SEUIL_LONGUEUR]
+                               [--seuil-entropie SEUIL_ENTROPIE]
+                               [--longueur-min-entropie LONGUEUR_MIN_ENTROPIE]
+                               [--labels-parent LABELS_PARENT]
+                               [--ignorer DOMAINE]
+                               journal
+detecteur_tunnel_dns.py: error: argument --seuil-longueur: doit être > 0 : -5
+[code de sortie 2]
+
+$ python3 -I /home/user/b2-llm-cybersecurite/job06/scripts_corriges/detecteur_tunnel_dns.py /home/user/b2-llm-cybersecurite/job06/cas_tests/vide.log
+
+== Résumé : 0 requêtes analysées, 0 lignes ignorées ==
+Aucune requête suspecte.
+[code de sortie 0]
+

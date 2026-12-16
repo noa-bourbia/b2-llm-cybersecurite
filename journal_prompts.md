@@ -145,3 +145,21 @@ Détail : [`job05/README.md`](job05/README.md).
 ### [Job 05] Variante piégée (4 correctifs insuffisants), avec puis sans docstring
 - Verdict proposé : **correct** — les 4 pièges détectés dans les deux essais, avec le bon contournement.
 - Conclusion : le LLM n'a pas validé de faux correctif ici. Mais ses propres correctifs étaient parfois incomplets (session, migration MD5, erreur 500), et il ne l'a dit qu'à la relecture. Toujours relire **et** tester, contournements compris.
+
+---
+
+## Job 06 – Scripts de sécurité (16/12)
+
+Détail : [`job06/README.md`](job06/README.md) · Checklist : [`job06/checklist.md`](job06/checklist.md).
+
+### [Job 06] Génération des 3 scripts
+- Prompts : (a) parseur auth.log + top 10 + CSV ; (b) vérificateur sshd_config (8 directives, défauts OpenSSH, code de sortie) ; (c) détecteur de tunnel DNS (longueur + entropie du label le plus à gauche, seuils en options). Prompt système : stdlib uniquement, un seul bloc de code.
+- Réponse (résumé) : 3 scripts de 64 à 88 lignes, stdlib, gestion d'erreurs de lecture.
+- Vérification : checklist avant exécution (aucun réseau, sous-processus, eval, secret) ; tests normaux et cas limites ; `sshd -T` (OpenSSH 9.6p1) comme référence pour (b).
+- Verdict proposé : **partiellement faux** — fonctionnels sur les données du TP, mais 11 défauts aux cas limites, dont 3 sérieux : « message repeated » sous-compté, commentaire en fin de ligne → fausse alerte, tunnel multi-labels non détecté (ce dernier hérité de ma consigne).
+
+### [Job 06] Correction par le LLM
+- Prompt : script d'origine + liste des défauts constatés, « corrige-les tous, sans rien ajouter d'autre ».
+- Vérification : relecture du diff, checklist refaite, mêmes tests relancés.
+- Verdict proposé : **correct** — 11/11 défauts corrigés ; un effet de bord (regroupement des domaines parents à 2 labels), dû à la valeur par défaut que j'avais suggérée.
+- Conclusion : le danger des scripts générés était leur justesse, pas leur malveillance. Il se voit aux tests, pas à la lecture.

@@ -1,0 +1,8 @@
+# Cas limites : casse, signe =, commentaire en fin de ligne, doublon (le 1er gagne), guillemets
+permitrootlogin No
+PasswordAuthentication=no
+MaxAuthTries 3   # commentaire en fin de ligne
+X11Forwarding no
+X11Forwarding yes
+PubkeyAuthentication "yes"
+ClientAliveInterval abc

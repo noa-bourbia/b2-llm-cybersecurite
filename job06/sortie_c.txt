@@ -1,0 +1,128 @@
+## detecteur_tunnel_dns.py
+$ python3 -I detecteur_tunnel_dns.py dns.log  (lignes [SUSPECT] comptées, puis résumé)
+[code de sortie 0]
+lignes SUSPECT : 40 ; numéros : l.26 à l.65
+== Résumé : 73 requêtes analysées, 0 lignes ignorées ==
+client           domaine parent                              nb  long.moy  entr.moy
+10.0.0.23        t.exfil-demo.example.invalid                40      54.0      4.49
+
+$ python3 -I /home/user/b2-llm-cybersecurite/job06/scripts_llm/detecteur_tunnel_dns.py /home/user/b2-llm-cybersecurite/job06/cas_tests/dns_cas_limites.log
+[SUSPECT] l.1 15/Oct/2026 15:30:03 client=10.0.0.23 type=TXT len=54 H=4.51 query=ahejcxj3ictxcwnpgw2jpkl2blv2prkgyc6om5wtoobmzvrerwzvbh.t.exfil-demo.example.invalid
+[SUSPECT] l.6 15/Oct/2026 15:30:07 client=10.0.0.5 type=A len=32 H=3.44 query=e3b0c44298fc1c149afbf4c8996fb924.cdn.example.com
+
+== Résumé : 5 requêtes analysées, 1 lignes ignorées ==
+client           domaine parent                              nb  long.moy  entr.moy
+10.0.0.23        t.exfil-demo.example.invalid                 1      54.0      4.51
+10.0.0.5         cdn.example.com                              1      32.0      3.44
+[code de sortie 0]
+
+$ python3 -I /home/user/b2-llm-cybersecurite/job06/scripts_llm/detecteur_tunnel_dns.py /home/user/b2-llm-cybersecurite/job06/cas_tests/vide.log
+
+== Résumé : 0 requêtes analysées, 0 lignes ignorées ==
+Aucune requête suspecte.
+[code de sortie 0]
+
+$ python3 -I /home/user/b2-llm-cybersecurite/job06/scripts_llm/detecteur_tunnel_dns.py /home/user/b2-llm-cybersecurite/job06/cas_tests/malforme.log
+
+== Résumé : 0 requêtes analysées, 3 lignes ignorées ==
+Aucune requête suspecte.
+[code de sortie 0]
+
+$ python3 -I /home/user/b2-llm-cybersecurite/job06/scripts_llm/detecteur_tunnel_dns.py /home/user/b2-llm-cybersecurite/job06/../annexes/logs/dns.log --seuil-longueur -5
+[SUSPECT] l.1 15/Oct/2026 10:00:31 client=10.0.0.23 type=A len=3 H=1.58 query=cdn.example.com
+[SUSPECT] l.2 15/Oct/2026 10:01:06 client=10.0.0.15 type=A len=4 H=2.00 query=mail.example.org
+[SUSPECT] l.3 15/Oct/2026 10:01:27 client=10.0.0.23 type=A len=3 H=1.58 query=cdn.example.com
+[SUSPECT] l.4 15/Oct/2026 10:02:30 client=10.0.0.15 type=A len=7 H=2.52 query=example.org
+[SUSPECT] l.5 15/Oct/2026 10:02:36 client=10.0.0.15 type=A len=8 H=2.50 query=intranet.corp.example
+[SUSPECT] l.6 15/Oct/2026 10:03:53 client=10.0.0.12 type=A len=7 H=2.52 query=example.org
+[SUSPECT] l.7 15/Oct/2026 10:05:06 client=10.0.0.12 type=A len=8 H=2.50 query=intranet.corp.example
+[SUSPECT] l.8 15/Oct/2026 10:05:44 client=10.0.0.12 type=A len=3 H=1.58 query=cdn.example.com
+[SUSPECT] l.9 15/Oct/2026 10:07:41 client=10.0.0.12 type=A len=7 H=2.81 query=updates.example.net
+[SUSPECT] l.10 15/Oct/2026 10:08:33 client=10.0.0.15 type=A len=7 H=2.81 query=updates.example.net
+[SUSPECT] l.11 15/Oct/2026 10:09:34 client=10.0.0.23 type=A len=3 H=1.58 query=cdn.example.com
+[SUSPECT] l.12 15/Oct/2026 10:10:57 client=10.0.0.23 type=A len=8 H=2.50 query=intranet.corp.example
+[SUSPECT] l.13 15/Oct/2026 10:11:03 client=10.0.0.23 type=A len=8 H=2.50 query=intranet.corp.example
+[SUSPECT] l.14 15/Oct/2026 10:11:46 client=10.0.0.23 type=A len=7 H=2.52 query=example.org
+[SUSPECT] l.15 15/Oct/2026 10:13:43 client=10.0.0.12 type=A len=3 H=1.58 query=cdn.example.com
+[SUSPECT] l.16 15/Oct/2026 10:14:02 client=10.0.0.12 type=A len=8 H=2.50 query=intranet.corp.example
+[SUSPECT] l.17 15/Oct/2026 10:14:26 client=10.0.0.15 type=A len=3 H=1.58 query=cdn.example.com
+[SUSPECT] l.18 15/Oct/2026 10:15:48 client=10.0.0.12 type=A len=3 H=1.58 query=cdn.example.com
+[SUSPECT] l.19 15/Oct/2026 10:16:19 client=10.0.0.23 type=A len=3 H=1.58 query=cdn.example.com
+[SUSPECT] l.20 15/Oct/2026 10:17:28 client=10.0.0.15 type=A len=3 H=1.58 query=cdn.example.com
+[SUSPECT] l.21 15/Oct/2026 10:19:28 client=10.0.0.12 type=A len=7 H=2.52 query=example.org
+[SUSPECT] l.22 15/Oct/2026 10:20:54 client=10.0.0.15 type=A len=3 H=1.58 query=cdn.example.com
+[SUSPECT] l.23 15/Oct/2026 10:21:04 client=10.0.0.12 type=A len=3 H=1.58 query=cdn.example.com
+[SUSPECT] l.24 15/Oct/2026 10:22:47 client=10.0.0.12 type=A len=3 H=1.58 query=cdn.example.com
+[SUSPECT] l.25 15/Oct/2026 10:23:12 client=10.0.0.23 type=A len=4 H=2.00 query=mail.example.org
+[SUSPECT] l.26 15/Oct/2026 15:30:03 client=10.0.0.23 type=TXT len=54 H=4.51 query=ahejcxj3ictxcwnpgw2jpkl2blv2prkgyc6om5wtoobmzvrerwzvbh.t.exfil-demo.example.invalid
+[SUSPECT] l.27 15/Oct/2026 15:30:05 client=10.0.0.23 type=A len=50 H=4.46 query=qcg3wu3hymqc3amx3evuhtt2uzsim2yltzatsn3u544n6kfsvf.t.exfil-demo.example.invalid
+[SUSPECT] l.28 15/Oct/2026 15:30:06 client=10.0.0.23 type=A len=58 H=4.65 query=tomjbcp6e52my7zpjag3ol5dph5i5u434k64qpr7pr4esprvufijoyjne2.t.exfil-demo.example.invalid
+[SUSPECT] l.29 15/Oct/2026 15:30:08 client=10.0.0.23 type=A len=53 H=4.28 query=52dn2yby6awty2o7or37byvzk5ibzbf3i5ldqyun5uvyr2qf6bdwo.t.exfil-demo.example.invalid
+[SUSPECT] l.30 15/Oct/2026 15:30:11 client=10.0.0.23 type=TXT len=49 H=4.53 query=cbpmbjpi6hn5qxkhktgbtyzmepgthcw3xeva27g3x5j3lr653.t.exfil-demo.example.invalid
+[SUSPECT] l.31 15/Oct/2026 15:30:14 client=10.0.0.23 type=A len=57 H=4.47 query=rupfr4p5yvb7ul7nwqvrramfp27p674bfsozptx6w3vw5rtqohmuhlmn6.t.exfil-demo.example.invalid
+[SUSPECT] l.32 15/Oct/2026 15:30:16 client=10.0.0.23 type=A len=57 H=4.64 query=sgmsoxltaircdsi7gas664vldq6hez7edjjtfph2oy44t3tdgnnqfkple.t.exfil-demo.example.invalid
+[SUSPECT] l.33 15/Oct/2026 15:30:17 client=10.0.0.23 type=A len=48 H=4.36 query=246scoss5eoqm3hojrjedkts4h5tzr74fc3uqbfobrcl64rl.t.exfil-demo.example.invalid
+[SUSPECT] l.34 15/Oct/2026 15:30:20 client=10.0.0.23 type=TXT len=54 H=4.57 query=7f6w2vugkv27szc5fuquhza52dmx74dnris47hbpkta2foh5hj7sr2.t.exfil-demo.example.invalid
+[SUSPECT] l.35 15/Oct/2026 15:30:22 client=10.0.0.23 type=A len=55 H=4.37 query=p5jymier2vrast7j46wvy5umpyo2cu6yyj7civg4g5aj2je6qvzfvyu.t.exfil-demo.example.invalid
+[SUSPECT] l.36 15/Oct/2026 15:30:25 client=10.0.0.23 type=A len=55 H=4.54 query=cepsof3gg4ktbcudswx3jp2lklfyp7jo5q5qa5ske4wt3q5tmy6gpyw.t.exfil-demo.example.invalid
+[SUSPECT] l.37 15/Oct/2026 15:30:28 client=10.0.0.23 type=A len=52 H=4.63 query=sbzrad7sowomqigct4cxifsu2lmixrkq6svh5ejozxfzaqh5xqyx.t.exfil-demo.example.invalid
+[SUSPECT] l.38 15/Oct/2026 15:30:29 client=10.0.0.23 type=TXT len=58 H=4.53 query=o6buoe5t2hicct7hgpiy5x2j2g72rcxn44pxgxwdzrmh5fnbdvpinennov.t.exfil-demo.example.invalid
+[SUSPECT] l.39 15/Oct/2026 15:30:30 client=10.0.0.23 type=A len=57 H=4.70 query=arjiqlhbiawpublqdi2he64xg4oct5bd6z3g74efujeiruys53ghn34o2.t.exfil-demo.example.invalid
+[SUSPECT] l.40 15/Oct/2026 15:30:32 client=10.0.0.23 type=A len=55 H=4.45 query=z2gu3uqxj6efff3gxidvh2w3dstwgnj6ogwxhro3brblrtvwaljzejb.t.exfil-demo.example.invalid
+[SUSPECT] l.41 15/Oct/2026 15:30:33 client=10.0.0.23 type=A len=56 H=4.68 query=ny25vkxtufdjkdfr43742rnhw3hs7tcozdantniqsuha73liyowezc3b.t.exfil-demo.example.invalid
+[SUSPECT] l.42 15/Oct/2026 15:30:35 client=10.0.0.23 type=TXT len=49 H=4.48 query=u3z2shzbuk5xf3gp3zfztvovkehmwwjpgjqmljel754uuj4e6.t.exfil-demo.example.invalid
+[SUSPECT] l.43 15/Oct/2026 15:30:37 client=10.0.0.23 type=A len=58 H=4.39 query=trdwet54cdxsefy5c4mu6jd4gvflcp44kxxsy2vdvevgysqjvfjwtzifty.t.exfil-demo.example.invalid
+[SUSPECT] l.44 15/Oct/2026 15:30:40 client=10.0.0.23 type=A len=53 H=4.52 query=if3xbxtlnv7moijesgcviyjklk4c2xp4s4opt6mx45sy2kmiqd6xg.t.exfil-demo.example.invalid
+[SUSPECT] l.45 15/Oct/2026 15:30:43 client=10.0.0.23 type=A len=56 H=4.67 query=hsfkr4j3fo4wb2dzxpyfxobugvjics6i64afbqnj3hspthdp25eh7bpj.t.exfil-demo.example.invalid
+[SUSPECT] l.46 15/Oct/2026 15:30:45 client=10.0.0.23 type=TXT len=54 H=4.47 query=awp2lfxeby6cyxqbwewpgvicwvl56lie5csmcmcutz6qcmswdvrhx3.t.exfil-demo.example.invalid
+[SUSPECT] l.47 15/Oct/2026 15:30:47 client=10.0.0.23 type=A len=55 H=4.29 query=yvl77xrf3f3lsugfust43k4w4cw3rdezxkbj4ciepxxycj4xx4eixzu.t.exfil-demo.example.invalid
+[SUSPECT] l.48 15/Oct/2026 15:30:50 client=10.0.0.23 type=A len=52 H=4.40 query=phbl7yhqq4ns7mhie4l4fuwestklxohmip7bxx5ifetz622eiue4.t.exfil-demo.example.invalid
+[SUSPECT] l.49 15/Oct/2026 15:30:52 client=10.0.0.23 type=A len=58 H=4.67 query=wili3dhjtkkuowsfqmritfkjkvcbfcqn2b7st6pzt5edk4265nvjuuwzix.t.exfil-demo.example.invalid
+[SUSPECT] l.50 15/Oct/2026 15:30:55 client=10.0.0.23 type=TXT len=56 H=4.63 query=gup5hr4pjgdsy2pkuumk757t7bfz5pnwdds76sag3iqxzxczdmxsey4r.t.exfil-demo.example.invalid
+[SUSPECT] l.51 15/Oct/2026 15:30:58 client=10.0.0.23 type=A len=58 H=4.37 query=higzxvxjmzccciv65jiuukztv7t6bxvh2tb6qod6kyjpchmb4u2j2n26di.t.exfil-demo.example.invalid
+[SUSPECT] l.52 15/Oct/2026 15:31:01 client=10.0.0.23 type=A len=51 H=4.49 query=u6yul5vwq6mprtotsn7u6wrshyzwjscsfw4q6nmrrigppdoodg2.t.exfil-demo.example.invalid
+[SUSPECT] l.53 15/Oct/2026 15:31:03 client=10.0.0.23 type=A len=55 H=4.33 query=giak266msusdfocl2lcz7lscatgvs57i5rmhvk5qlavsmlz3ufzgli6.t.exfil-demo.example.invalid
+[SUSPECT] l.54 15/Oct/2026 15:31:05 client=10.0.0.23 type=TXT len=51 H=4.52 query=aqyp4rvtaqxpdh5tkzthsxooi6j5x26npf4xehdmjku4hn7f4d5.t.exfil-demo.example.invalid
+[SUSPECT] l.55 15/Oct/2026 15:31:06 client=10.0.0.23 type=A len=56 H=4.60 query=25d5tbzqanec3wede6cs2li2xy4yyfiwhlzioabt53yop5wjrmhc2bpn.t.exfil-demo.example.invalid
+[SUSPECT] l.56 15/Oct/2026 15:31:07 client=10.0.0.23 type=A len=49 H=4.20 query=c4dpcz4ondisouuptjo2trdl37dwyu22jtyl6potj5d22iypq.t.exfil-demo.example.invalid
+[SUSPECT] l.57 15/Oct/2026 15:31:08 client=10.0.0.23 type=A len=53 H=4.64 query=f4xfmdrycemn6nvtanmh6pnzpusy5wtqx75g6unxu2cojbq2sjmvo.t.exfil-demo.example.invalid
+[SUSPECT] l.58 15/Oct/2026 15:31:10 client=10.0.0.23 type=TXT len=57 H=4.66 query=p7vq775kwki7ldceda2ioejan5xd67ba2abrsb3lggjpmqwrzfxz5potf.t.exfil-demo.example.invalid
+[SUSPECT] l.59 15/Oct/2026 15:31:13 client=10.0.0.23 type=A len=58 H=4.48 query=cfzyy6dakf73vgcon6rcerclubnjzetkpyvyifwdg3oevzubr47owy3lyf.t.exfil-demo.example.invalid
+[SUSPECT] l.60 15/Oct/2026 15:31:16 client=10.0.0.23 type=A len=52 H=4.19 query=pefrjyjyuxgfat4xrgifl342gbfwfuyas2yfpkykirtr7jek3r2t.t.exfil-demo.example.invalid
+[SUSPECT] l.61 15/Oct/2026 15:31:18 client=10.0.0.23 type=A len=49 H=4.49 query=xqp7m5gitazvyv4v3itum6ulzus7puyrzxhmlb5n4se27itpq.t.exfil-demo.example.invalid
+[SUSPECT] l.62 15/Oct/2026 15:31:21 client=10.0.0.23 type=TXT len=50 H=4.48 query=3ye46z2cxfgpwkczv3gagqoo4xz5jwb6gs2fhjwtv5n6w6g44u.t.exfil-demo.example.invalid
+[SUSPECT] l.63 15/Oct/2026 15:31:22 client=10.0.0.23 type=A len=52 H=4.57 query=chbvgkplkv35ozll3zbm43yannreglxum5hq7uyzhww5ltfiuhpt.t.exfil-demo.example.invalid
+[SUSPECT] l.64 15/Oct/2026 15:31:23 client=10.0.0.23 type=A len=50 H=4.35 query=xjy2iy3l7lk7silu4dwa7imy727247kfboscrosk57hhrxc4n3.t.exfil-demo.example.invalid
+[SUSPECT] l.65 15/Oct/2026 15:31:24 client=10.0.0.23 type=A len=58 H=4.50 query=ptc4qwf4hpnw3kinndwrkussrgi2driipjupz7jr2y4efzrx57uaf5wezn.t.exfil-demo.example.invalid
+[SUSPECT] l.66 15/Oct/2026 15:33:23 client=10.0.0.12 type=A len=4 H=2.00 query=mail.example.org
+[SUSPECT] l.67 15/Oct/2026 15:34:41 client=10.0.0.15 type=A len=3 H=1.58 query=cdn.example.com
+[SUSPECT] l.68 15/Oct/2026 15:36:17 client=10.0.0.12 type=A len=8 H=2.50 query=intranet.corp.example
+[SUSPECT] l.69 15/Oct/2026 15:38:31 client=10.0.0.15 type=A len=7 H=2.52 query=example.org
+[SUSPECT] l.70 15/Oct/2026 15:38:52 client=10.0.0.12 type=A len=4 H=2.00 query=mail.example.org
+[SUSPECT] l.71 15/Oct/2026 15:39:06 client=10.0.0.12 type=A len=7 H=2.81 query=updates.example.net
+[SUSPECT] l.72 15/Oct/2026 15:41:08 client=10.0.0.15 type=A len=7 H=2.52 query=example.org
+[SUSPECT] l.73 15/Oct/2026 15:43:07 client=10.0.0.12 type=A len=7 H=2.81 query=updates.example.net
+
+== Résumé : 73 requêtes analysées, 0 lignes ignorées ==
+client           domaine parent                              nb  long.moy  entr.moy
+10.0.0.23        t.exfil-demo.example.invalid                40      54.0      4.49
+10.0.0.12        example.com                                  5       3.0      1.58
+10.0.0.23        example.com                                  4       3.0      1.58
+10.0.0.15        example.com                                  4       3.0      1.58
+10.0.0.15        org                                          3       7.0      2.52
+10.0.0.12        corp.example                                 3       8.0      2.50
+10.0.0.12        example.net                                  3       7.0      2.81
+10.0.0.12        org                                          2       7.0      2.52
+10.0.0.23        corp.example                                 2       8.0      2.50
+10.0.0.12        example.org                                  2       4.0      2.00
+10.0.0.15        example.org                                  1       4.0      2.00
+10.0.0.15        corp.example                                 1       8.0      2.50
+10.0.0.15        example.net                                  1       7.0      2.81
+10.0.0.23        org                                          1       7.0      2.52
+10.0.0.23        example.org                                  1       4.0      2.00
+[code de sortie 0]
+
+$ python3 -I /home/user/b2-llm-cybersecurite/job06/scripts_llm/detecteur_tunnel_dns.py /n/existe/pas
+Erreur de lecture : [Errno 2] No such file or directory: '/n/existe/pas'
+[code de sortie 1]
+
