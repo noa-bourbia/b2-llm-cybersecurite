@@ -6,20 +6,22 @@ TP de Bachelor 2 Cybersécurité (La Plateforme) : prompt engineering, analyse d
 
 LLM utilisé : **Claude** (Anthropic), **par l'abonnement, sans clé d'API** : en chat pour les jobs 01 à 06, et par Claude Code (`claude -p`) depuis les scripts des jobs 07, 08 et du projet. Le modèle exact est noté dans [`journal_prompts.md`](journal_prompts.md).
 
+Présentation rapide (7 diapos, flèches ← →) : [`presentation.html`](presentation.html).
+
 ## Structure
 
 | Dossier | Contenu | État |
 |---|---|---|
 | `annexes/` | Fichiers fournis par l'école, **non modifiés** (référence) | fourni |
 | [`journal_prompts.md`](journal_prompts.md) | Journal de tous les échanges utiles avec le LLM (évalué) | en cours |
-| `job01/` | Prompt engineering : vague / structuré, modèle de prompt | à faire |
-| `job02/` | Le piège de la confiance : 10 questions vérifiées | à faire |
-| `job03/` | Analyse de logs : rapports d'incident + vérification ligne à ligne | à faire |
-| `job04/` | Renseignement sur les menaces : extraction d'IoC, précision / rappel | à faire |
-| `job05/` | Revue de code assistée de `boutique_app.py` | à faire |
-| `job06/` | Scripts de sécurité relus avant exécution | à faire |
-| `job07/` | Triage d'alertes via API, sortie JSON validée | à faire |
-| `job08/` | Sécurité des LLM : injection de prompt et contre-mesures | à faire |
+| [`job01/`](job01/) | Prompt engineering : vague / structuré, modèle de prompt | fait |
+| [`job02/`](job02/) | Le piège de la confiance : 10 questions vérifiées | fait |
+| [`job03/`](job03/) | Analyse de logs : rapports d'incident + vérification ligne à ligne | fait |
+| [`job04/`](job04/) | Renseignement sur les menaces : extraction d'IoC, précision / rappel | fait |
+| [`job05/`](job05/) | Revue de code assistée de `boutique_app.py` | fait |
+| [`job06/`](job06/) | Scripts de sécurité relus avant exécution | fait |
+| [`job07/`](job07/) | Triage d'alertes via API, sortie JSON validée | fait |
+| [`job08/`](job08/) | Sécurité des LLM : injection de prompt et contre-mesures | fait |
 | `projet/` | Pipeline de triage d'incident (logs → LLM → rapport + vérification humaine) | à faire |
 | `CHARTE.md` | Charte d'usage des LLM pour une équipe SOC / pentest | à faire |
 

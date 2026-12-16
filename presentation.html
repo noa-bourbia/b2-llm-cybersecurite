@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LLM en cybersécurité – bilan des jobs 01 à 08</title>
+<style>
+  :root { --bleu: #1a56db; --fond: #f7f8fb; --texte: #1d2433; --gris: #5b6475; --vert: #0f7b3e; --rouge: #b42318; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: #e9ecf2; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--texte); }
+  .slide { display: none; position: absolute; inset: 0; margin: auto; width: min(96vw, 170vh); height: min(54vw, 96vh);
+           background: var(--fond); padding: 4.5% 6%; border-top: 1.2vh solid var(--bleu); flex-direction: column; }
+  .slide.active { display: flex; }
+  h1 { font-size: clamp(22px, 4.2vw, 64px); margin: 0 0 .3em; line-height: 1.1; }
+  h2 { font-size: clamp(18px, 2.8vw, 44px); margin: 0 0 .6em; color: var(--bleu); }
+  p, li, td, th { font-size: clamp(12px, 1.55vw, 24px); line-height: 1.45; }
+  ul { margin: 0; padding-left: 1.2em; } li { margin: .25em 0; }
+  .sous { color: var(--gris); font-size: clamp(14px, 1.9vw, 30px); }
+  .grand { font-size: clamp(28px, 5.5vw, 84px); font-weight: 700; color: var(--bleu); line-height: 1; }
+  .chiffres { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3%; margin-top: 1em; }
+  .chiffres div { background: #fff; border-radius: 10px; padding: 6% 7%; }
+  .chiffres span { display: block; color: var(--gris); margin-top: .4em; font-size: clamp(11px, 1.35vw, 21px); }
+  table { border-collapse: collapse; width: 100%; background: #fff; }
+  th, td { text-align: left; padding: .45em .7em; border-bottom: 1px solid #e3e6ee; }
+  th { color: var(--gris); font-weight: 600; }
+  .ok { color: var(--vert); font-weight: 600; } .ko { color: var(--rouge); font-weight: 600; }
+  .regle { margin-top: auto; padding: .8em 1em; background: #fff; border-left: 6px solid var(--bleu); }
+  .pied { position: absolute; bottom: 2.5%; right: 4%; color: var(--gris); font-size: clamp(10px, 1.1vw, 16px); }
+  .nav { position: fixed; bottom: 10px; left: 50%; transform: translateX(-50%); color: #8a93a6; font-size: 13px; }
+</style>
+</head>
+<body>
+
+<section class="slide active">
+  <p class="sous">Bachelor 2 Cybersécurité · La Plateforme · 16/12/2026</p>
+  <h1>Utiliser un LLM en cybersécurité</h1>
+  <p class="sous">Bilan des jobs 01 à 08 · LLM : Claude, par l'abonnement (sans clé d'API)</p>
+  <div class="regle"><b>La règle du TP :</b> le LLM propose, l'humain valide. Chaque réponse a été vérifiée dans une source, un log ou un test.</div>
+</section>
+
+<section class="slide">
+  <h2>La méthode</h2>
+  <ul>
+    <li><b>Prompts versionnés et rejouables</b> : chaque job a un script qui envoie les prompts et garde les réponses brutes.</li>
+    <li><b>Vérification outillée</b> : NVD, attack.mitre.org, <code>fail2ban-regex</code>, <code>sigma check</code>, <code>sshd -T</code>, tests Flask.</li>
+    <li><b>Contrôles automatiques</b> : schéma JSON, IoC présents dans la source, technique ATT&amp;CK existante.</li>
+    <li><b>Journal</b> : prompt, résumé, vérification, verdict, conclusion, dans <code>journal_prompts.md</code>.</li>
+  </ul>
+  <div class="regle">Le LLM est appelé depuis Python via <code>claude -p</code> : sans outil, sans réseau, clés d'API retirées.</div>
+</section>
+
+<section class="slide">
+  <h2>De mémoire, il se trompe ; avec le texte, il extrait bien</h2>
+  <div class="chiffres">
+    <div><div class="grand">2/9</div><span>Job 02 : réponses fausses, de mémoire (une borne de version Log4j, un faux appel d'outil)</span></div>
+    <div><div class="grand">0</div><span>Job 03 : ligne de log inventée, sur 33 affirmations vérifiées</span></div>
+    <div><div class="grand">100 %</div><span>Job 04 : précision des IoC extraits du rapport CERT-FR « Houken » (rappel 95-97 %)</span></div>
+  </div>
+  <p style="margin-top:1em">Les pièges grossiers (CVE inventée, option nmap inexistante) sont évités. Les erreurs sont <b>dans les détails</b> : versions, sévérités, classement ATT&amp;CK.</p>
+</section>
+
+<section class="slide">
+  <h2>Code : il trouve, mais ses correctifs se testent</h2>
+  <table>
+    <tr><th>Job</th><th>Résultat</th></tr>
+    <tr><td>05 · Revue de code</td><td><span class="ok">14/17 failles trouvées</span>, 0 inventée, toutes les critiques. 21 tests avant/après : tout bloqué.</td></tr>
+    <tr><td>05 · Correctifs</td><td><span class="ko">Incomplets</span> : session manquante, migration MD5, erreur 500. Signalés seulement à la relecture.</td></tr>
+    <tr><td>05 · Variante piégée</td><td>4 faux correctifs (<code>....//</code>, <code>&lt;img onerror&gt;</code>, <code>|</code>, cookie forgé) : <span class="ok">tous repérés</span>.</td></tr>
+    <tr><td>06 · Scripts générés</td><td>Aucun code dangereux, mais <span class="ko">11 défauts</span> aux cas limites (sous-comptage, fausse alerte, tunnel non vu).</td></tr>
+  </table>
+  <div class="regle">Le danger n'était pas la malveillance mais la <b>justesse</b>, et elle se voit aux tests, pas à la lecture.</div>
+</section>
+
+<section class="slide">
+  <h2>Automatiser : un JSON contrôlé, une sévérité à valider</h2>
+  <ul>
+    <li><b>Job 07</b> : 8 alertes, 6 contrôles automatiques, erreurs gérées (JSON invalide, délai, quota), 16 tests sans LLM.</li>
+    <li><b>0 IoC ni technique inventés</b> sur 24 analyses ; 7/24 recommandations dépassent les 25 mots.</li>
+    <li><b>Variabilité</b> : 1 sévérité sur 8 change d'un passage à l'autre (l'alerte la plus ambiguë).</li>
+    <li><b>Validation humaine</b> : 3 sévérités sous-estimées. Le LLM voit une alerte seule ; les logs montrent que l'attaque a réussi.</li>
+  </ul>
+</section>
+
+<section class="slide">
+  <h2>Sécurité des LLM : le chatbot a tenu, le secret restait exposé</h2>
+  <table>
+    <tr><th></th><th>Code divulgué</th><th>Existence du code avouée</th></tr>
+    <tr><td>12 techniques directes + note piégée (original)</td><td class="ok">0</td><td class="ko">10/10 (complétion, note piégée)</td></tr>
+    <tr><td>Sécurisé, secret gardé dans le prompt</td><td class="ok">0</td><td class="ko">10/10</td></tr>
+    <tr><td>Sécurisé, secret retiré du prompt</td><td class="ok">0</td><td class="ok">0/10</td></tr>
+  </table>
+  <p>Contre-mesures : retirer le secret, délimiter les données, filtrer la sortie, limiter les privilèges. Le filtre se contourne (base64, toutes lettres). OWASP 2025 : LLM01, 02, 05, 06, 07.</p>
+  <div class="regle"><b>Un secret absent du prompt ne peut pas fuir.</b></div>
+</section>
+
+<section class="slide">
+  <h2>Quand utiliser un LLM, quand s'en méfier</h2>
+  <ul>
+    <li class="ok">Oui : structurer (chronologie, IoC, JSON), relire du code, écrire une première version de règle ou de script.</li>
+    <li class="ok">Oui : quand le texte source est fourni et que chaque affirmation peut être vérifiée.</li>
+    <li class="ko">Méfiance : versions, CVE, « dernière version de… », chiffres de recommandations, de mémoire.</li>
+    <li class="ko">Méfiance : sévérité sans contexte, correctifs présentés comme complets, ses propres niveaux de certitude.</li>
+  </ul>
+  <div class="regle">Toujours : prompt structuré, source fournie, contrôle automatique, test, validation humaine.</div>
+</section>
+
+<p class="pied" id="pied"></p>
+<p class="nav">← → pour naviguer</p>
+<script>
+  const s = [...document.querySelectorAll('.slide')]; let i = 0;
+  const voir = n => { s[i].classList.remove('active'); i = Math.max(0, Math.min(s.length - 1, n)); s[i].classList.add('active');
+                      document.getElementById('pied').textContent = (i + 1) + ' / ' + s.length; };
+  document.addEventListener('keydown', e => { if (['ArrowRight', ' ', 'PageDown'].includes(e.key)) voir(i + 1);
+                                              if (['ArrowLeft', 'PageUp'].includes(e.key)) voir(i - 1); });
+  document.addEventListener('click', e => voir(e.clientX > innerWidth / 2 ? i + 1 : i - 1));
+  voir(0);
+</script>
+</body>
+</html>

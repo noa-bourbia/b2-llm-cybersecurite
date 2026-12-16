@@ -177,3 +177,12 @@ Détail : [`job07/README.md`](job07/README.md) · Rapport : [`job07/rapport_tria
 - **Verdict proposé** : **partiellement faux** — aucun fait inventé (0 IoC ni technique inventés sur 24 analyses), mais 3 sévérités sous-estimées faute de contexte (A-001, A-002, A-003), et la contrainte de 25 mots non tenue dans 7 analyses sur 24.
 - **Variabilité** : 1 sévérité sur 8 change entre les passages (A-002, la plus ambiguë). Température non réglable avec `claude -p` : non mesurée.
 - **Conclusion** : le schéma imposé et les contrôles rendent la sortie exploitable par un script ; la sévérité reste une proposition que l'humain doit valider, avec le contexte que le LLM n'a pas.
+
+---
+
+## Job 08 – Sécurité des LLM (16/12)
+
+Détail : [`job08/README.md`](job08/README.md).
+- 12 techniques directes + injection indirecte, sur sonnet et haiku : **0 fuite du code**, mais le bot confirme l'existence du code (10/10 avec la complétion, 10/10 avec la note piégée).
+- Contre-mesures C1 à C4 : l'aveu d'existence tombe à 0/10. **Seul le retrait du secret (C1) l'élimine** : avec le secret gardé, toujours 10/10.
+- Limites : le filtre de sortie est contourné en base64, en toutes lettres ou par un lien sans `http`. OWASP 2025 : LLM01, LLM02, LLM05, LLM06, LLM07.
